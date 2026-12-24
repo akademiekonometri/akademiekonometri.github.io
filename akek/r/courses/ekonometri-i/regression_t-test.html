@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5ef">
+<title>Çoklu Doğrusal Regresyonda t-Testi · Dr. Ömer Kara</title>
+<style>
+:root{--ink:#152f32;--muted:#526563;--paper:#f5f5ef;--card:#fffefa;--border:#d3dad1;--green:#17594e;--t-stat:#00754e;--blue:#315f8a;--red:#aa352f;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+main,header>div{max-width:1536px;margin:auto;padding:0 clamp(16px,3.5vw,62px)}
+header{border-bottom:1px solid var(--border);background:var(--card)}
+header>div{display:flex;align-items:center;gap:12px;min-height:54px}
+.author{display:inline-flex;align-items:center;min-height:40px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--green);text-decoration:none}
+.author:hover,.author:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.author:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:3px}
+main{padding-bottom:35px}
+.intro,.cardhead,.graphhead,.legend,.valuehead,.tools,.modes,.alpha-presets,.decisionline{display:flex;align-items:center;gap:10px}
+.intro,.cardhead,.graphhead,.valuehead{justify-content:space-between}
+.intro{margin:27px 0 22px;flex-wrap:wrap;gap:17px}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(34px,3.3vw,55px)/1.14 var(--serif);letter-spacing:-.045em}
+h2,h3{font:500 25px/1.2 var(--serif);letter-spacing:-.025em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #de9737;outline-offset:3px}
+button{border:1px solid var(--border);border-radius:7px;background:var(--card);padding:7px 12px}
+button:hover,select:hover{border-color:#73918a}
+.modes{padding:4px;background:#e7ebe2;border:1px solid #d8dfd4;gap:2px;border-radius:10px}
+.modes button{border:0;background:transparent;font-size:14px;font-weight:600;padding:9px 13px;display:flex;align-items:center;gap:7px}
+.modes button[aria-pressed="true"]{background:var(--green);color:white}
+#layout{display:grid;grid-template-columns:minmax(254px,305px) minmax(0,1fr);gap:18px;align-items:start}
+.card,.graph{border:1px solid var(--border);border-radius:15px;background:var(--card);min-width:0}
+.controls{padding:21px}
+.cardhead{margin-bottom:5px}.reset{border:0;background:transparent;color:var(--green);font-size:13px;padding:6px}.reset span{font-size:18px;vertical-align:-1px}
+.param{padding:17px 0;border-bottom:1px solid var(--border)}
+.hint{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.valuehead{gap:5px}.valuehead label{font-size:14px;font-weight:650}
+.number{display:flex;margin-left:auto;align-items:center;color:var(--green);font-size:17px;font-weight:700}
+.number input{width:5.6ch;color:inherit;font:inherit;text-align:right;border:0;border-bottom:1px dotted #86a49c;background:transparent;padding:1px 0;border-radius:0}
+.number input:focus{border-color:transparent}
+.number input[aria-invalid=true]{color:var(--red)}
+.number:has(#alphaValue){cursor:text;justify-content:flex-end;min-width:5ch;border-bottom:1px dotted #86a49c;font-variant-numeric:tabular-nums}
+#alphaValue{width:3ch;text-align:right;border:0}
+.field-label{min-width:0}
+.field-title{display:flex;align-items:center;gap:5px}
+.info{display:grid;place-items:center;width:18px;height:18px;padding:0;border:1px solid #77998f;border-radius:50%;background:#f1f6f2;color:var(--green);font:bold 14px/1 Georgia,serif}
+.info:hover,.info[aria-expanded=true]{background:var(--green);color:white}
+.info-wrap{flex:none}
+.nowrap{white-space:nowrap}
+.tooltip{position:fixed;z-index:50;width:min(345px,calc(100vw - 24px));max-height:calc(100vh - 20px);overflow:auto;padding:12px 15px;border-radius:10px;background:#173c39;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 4px 18px #102d322b}
+.tooltip .coef{font-size:1.18em}
+.decision-note{display:block;font-weight:650;margin-top:3px}
+@media(min-width:1191px){
+ .compare .number input{width:5ch}
+ .compare #dfValue{width:4.3ch}
+}
+@media(max-width:540px){
+ .field-title{justify-content:space-between}
+ .info{width:23px;height:23px}
+}
+.math{font-family:var(--serif);font-style:italic}
+.param small{color:var(--muted);font-size:14px;white-space:nowrap}
+.alpha-symbol{width:.93em;height:.8em;vertical-align:-.08em}
+.param .math{font-family:"Times New Roman",Times,serif;font-style:normal}
+.model-fields label{font-size:12px;align-self:end}
+.model-fields input{margin-top:3px}
+/* Keep the accent attached to beta alone, independently of font accent support. */
+.coef{white-space:nowrap;font:italic 1em/1 "Times New Roman",Times,serif}
+.coef sub{font-size:.73em;vertical-align:-.23em;line-height:0;margin-left:.04em}
+.hat{display:inline-block;position:relative;line-height:1}
+.hat::before{content:"";position:absolute;width:.51em;height:.23em;left:58%;bottom:.91em;transform:translateX(-50%);background:currentColor;clip-path:polygon(0 75%,50% 0,100% 75%,91% 100%,50% 53%,9% 100%)}
+.math .coef,.decision .coef,.detailtext .coef{font-size:1.15em}
+.range{width:100%;display:block;appearance:none;height:5px;border-radius:9px;margin:17px 0 11px;background:linear-gradient(to right,var(--green) var(--fill),#dde3dc var(--fill));cursor:pointer}
+.range::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid var(--card);outline:1px solid var(--green);border-radius:50%;background:var(--green);box-shadow:0 1px 4px #183e3324}
+.range::-moz-range-thumb{width:12px;height:12px;border:3px solid white;outline:1px solid var(--green);background:var(--green);border-radius:50%}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.alpha-presets{gap:5px;margin-top:7px}.alpha-presets button{font-size:12px;padding:3px 9px}
+.alpha-presets button[aria-pressed="true"]{color:var(--green);background:#e6eee7;border-color:#98b3a4}
+.param:last-child{border:0;padding-bottom:0}
+.calculation{container-type:inline-size}
+.formula,.hypotheses{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:10px}
+.formula{background:#edf2e9}
+.formula .equation{text-align:center}
+.hypotheses select{justify-self:end}
+#layout:not(.compare) .hypothesis{grid-column:2}
+.formula strong{font-size:14px}.formula .equation{font:clamp(17px,1.7vw,24px) "Times New Roman",Times,serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.17;white-space:nowrap}
+.frac>span{padding:.2em .2em .07em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding-bottom:.16em}
+.resultt{color:var(--green);font-weight:bold}
+.graph{overflow:hidden}
+.graphhead{padding:19px 22px 0;flex-wrap:wrap}
+.hypotheses select{max-width:100%;border:1px solid var(--border);border-radius:7px;background:var(--card);padding:6px 9px;font-size:14px}
+.hypotheses{padding:13px 20px;border-bottom:1px solid var(--border)}
+.hypothesis{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px 22px}
+.versus{font:italic 600 17px var(--serif);color:var(--muted)}
+.hypothesis>span{display:grid;gap:2px;font:20px var(--serif);white-space:nowrap}
+.hypothesis small{font:600 13px var(--sans);color:var(--muted)}
+.calculation{margin-bottom:14px;overflow:hidden}
+.formula{margin:0;border:0;border-radius:0;padding:11px 20px}
+.compare .hypotheses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:10px 0}
+.compare .hypothesis{gap:3px 9px;padding:0 6px}
+.compare .hypothesis+.hypothesis{border-left:1px solid var(--border)}
+.compare .hypothesis>span{font-size:18px}
+.compare .hypothesis b{grid-column:1/-1;font-size:13px;color:var(--green)}
+.decision.undefined{background:#faf1dc;color:#714e18;border-color:#bd8b2d}
+.plot{width:calc(100% - 20px);max-width:940px;margin:2px auto 0}.plot svg{display:block;width:100%;overflow:visible}
+.legend{margin:0 22px 15px;gap:10px 18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.line{width:22px;border-top:3px solid var(--ink)}.dashed{width:22px;border-top:2px dashed var(--critical)}
+.stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0}
+.stat{padding:0 15px;border-left:1px solid var(--border)}.stat:first-child{border:0;padding-left:22px}
+.statHead{display:flex;gap:4px;align-items:center}
+.statHead small{line-height:1.22}
+.statHead .info-wrap{flex:none}
+.statHead .info{width:18px;height:18px}
+.stat .plusMinus{font:700 1.23em/1 Georgia,serif;vertical-align:-.02em;margin-right:.17em}
+@media(max-width:480px){.statHead{min-height:31px;gap:3px}}
+.stat small{display:block;color:var(--muted);font-size:12px}.stat > b{font-size:17px}
+.decision{padding:17px 22px 18px;background:#f0f5fa;border-left:4px solid var(--blue);color:var(--blue)}
+.decision.reject{background:#fcf0ec;border-color:var(--red);color:var(--red)}
+.decisionline{font-size:18px;font-weight:700;margin-bottom:3px}.decision p{font-size:14px}
+details{padding:0 20px}summary{font-size:13px;color:var(--green);font-weight:650;cursor:pointer;padding:12px 0}
+.detailtext{color:var(--muted);font-size:14px;padding-bottom:15px}.detailtext p+p{margin-top:6px}
+.compare#layout{display:block}.compare .controls{margin-bottom:16px;padding:15px 20px}.compare .params{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.compare .param{border:0;border-left:1px solid var(--border);padding:6px 0 1px 12px}.compare .param:first-child{border:0;padding-left:0}
+.compare .graphs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.compare .graphhead{padding:17px 14px 0}
+.compare .plot{width:calc(100% - 8px);margin:0 auto}.compare .legend{margin:0 12px 12px;font-size:11px;gap:6px 12px}
+.compare .stat,.compare .stat:first-child{padding:0 8px}.compare .stat > b{font-size:14px}.compare .stat small{font-size:11px}
+.compare .decision{padding:13px 12px}.compare .decision p{min-height:3em}.compare details{padding:0 13px}
+@media(max-width:900px){.compare .params{grid-template-columns:repeat(2,minmax(0,1fr))}.compare .param:nth-child(odd){border:0;padding-left:0}.compare .graphs{grid-template-columns:1fr}.compare .decision p{min-height:0}}
+@media(max-width:740px){#layout{grid-template-columns:1fr}.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.param,.compare .param{border:0;padding:8px 0}.compare .param{border:0}.controls{padding:16px}.intro{margin:20px 0 16px}}
+@media(max-width:450px){.intro{align-items:start}.formula{gap:6px}.graphhead,.hypotheses{padding-left:14px}.stats .stat{padding:0 8px}.stats .stat > b{font-size:15px}.valuehead{flex-wrap:wrap}.modes button{padding:8px 10px}.decision{padding:13px}.compare .params{gap:12px}}
+@media(max-width:1190px){
+ .compare .valuehead{flex-wrap:wrap;align-content:space-between;min-height:55px}
+ .compare .valuehead .field-label{width:100%}
+ .compare .hypothesis b{width:100%;text-align:center}
+ .compare .hypothesis>span{font-size:16px}
+ .compare .hypothesis small{font-size:12px}
+}
+@media(max-width:900px){
+ .compare .hypotheses{display:flex;flex-direction:column;align-items:stretch}
+ .compare .hypothesis{padding:0 12px;gap:6px;grid-template-columns:1fr 1fr auto 1fr}
+ .compare .hypothesis b{grid-column:auto;width:auto;text-align:left}
+ .compare .hypothesis+.hypothesis{border:0}
+}
+@media(max-width:540px){
+ .valuehead{flex-wrap:wrap}.valuehead .field-label{width:100%}
+ .hypothesis{gap:12px}.hypothesis>span{font-size:17px}
+ .hypotheses,.formula{padding:11px 12px}
+ .compare .hypothesis{padding:0 6px}
+ .compare .hypothesis>span{font-size:15px}
+ .compare .hypothesis small{font-size:11px}
+ .modes button{padding:8px;font-size:13px}
+ .author{font-size:17px}
+}
+@media(min-width:901px) and (max-height:1050px){
+ header>div{min-height:46px}
+ .intro{margin:13px 0}
+ h1{font-size:clamp(32px,3vw,43px)}
+ .compare .controls{padding:9px 16px;margin-bottom:10px}
+ .compare .cardhead{margin-bottom:0}
+ .compare .param{padding-top:0}
+ .compare .range{margin:12px 0 7px}
+ .compare .alpha-presets{margin-top:3px}
+ .compare .hypotheses{padding:7px 0}
+ .compare .graphhead{padding:10px 14px 0}
+ .compare .graphhead h2{font-size:22px}
+ .compare .legend{margin-bottom:7px}
+ .compare .decision{padding:8px 12px}
+ .formula{padding:7px 16px}
+ .calculation{margin-bottom:10px}
+ .stats{padding:8px 0}
+ .decision{padding:10px 16px}
+}
+@media(min-width:901px) and (max-height:800px){
+ .controls{padding:15px}
+ .param{padding:13px 0}
+ .graphhead{padding-top:10px}
+ .legend{margin-bottom:8px}
+ .compare .decision p{font-size:13px}
+ .compare .cardhead h2{font-size:21px}
+ .compare .alpha-presets button{padding:1px 8px}
+ .compare .formula .equation{font-size:19px}
+}
+[hidden]{display:none!important}
+.df-toggle{font-size:12px;color:var(--green);padding:3px 8px;margin-top:7px}
+.model-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px;font-size:13px}
+.model-fields input{display:block;width:100%;border:1px solid var(--border);background:white;border-radius:5px;padding:4px 6px;font:inherit;color:var(--ink)}
+.model-fields output{grid-column:1/-1;font-size:13px;color:var(--green)}
+.model-fields output.error{color:var(--red)}
+.number input:disabled{color:var(--green);opacity:1;border:0}
+.chart-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--border)}
+.graphhead .chart-tools{border:0;padding:0}
+.chart-tools .modes{padding:3px;gap:3px}
+.chart-tools button{font-size:13px;padding:6px 11px;font-weight:600}
+.chart-tools .modes button{padding:5px 10px;font-size:13px}
+#pArea[aria-pressed=true]{background:#70429a}
+#reveal{color:var(--green);border-color:#90ada1;min-width:119px}
+#reveal[aria-pressed=true]{color:white;background:var(--green)}
+.swatch{width:13px;height:11px;border-radius:2px;background:var(--region-fill)}
+.p-view .swatch{background:#b491db}
+.methods{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);background:#fafbf7}
+.method{padding:10px 20px;display:grid;gap:3px;align-content:start}
+.method+.method{border-left:1px solid var(--border)}
+.method b{font-size:13px;color:var(--green)}
+.method .numeric{font:600 17px "Times New Roman",Times,serif;font-variant-numeric:lining-nums tabular-nums}
+.method small{font-size:13px;color:var(--muted)}
+.method .verdict{font-size:13px;font-weight:650;color:var(--blue)}
+.reject .verdict{color:var(--red)}
+.compare .method{padding:8px 10px}
+.compare .method b,.compare .method small,.compare .method .verdict{font-size:12px}
+.compare .method .numeric{font-size:16px}
+.interval{border-bottom:1px solid var(--border)}
+.interval-body{color:var(--muted);font-size:14px;padding-bottom:14px}
+.ci-formula{container-type:inline-size;padding:6px 0 8px;display:grid;gap:7px;justify-items:center;color:var(--ink);font:19px/1.38 "Times New Roman",Times,serif}
+.ci-formula>div{font-size:clamp(13px,4.7cqw,20px);white-space:nowrap}
+.ci-range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:.5em;width:100%}
+.ci-range>span:first-child{text-align:right}
+.ci-formula .ci-result{font-size:clamp(16px,5.1cqw,21px);color:var(--green);font-weight:600}
+.ci-formula .ci-short{font-size:clamp(16px,5.1cqw,21px);white-space:normal;text-align:center}
+.ci-short>span{white-space:nowrap}
+.ci-formula .ci-numbers{white-space:normal}
+.ci-numbers>span:nth-child(2){white-space:nowrap}
+.ci-line{position:relative;margin:10px 0 6px}
+.ci-line svg{display:block;width:100%}
+.ci-note{font-weight:600}
+.interval-body p+p{margin-top:4px}
+.challenge{padding:13px 16px;background:#f1f4eb;font-size:15px;font-weight:600;color:var(--green)}
+.compare .challenge{font-size:14px}
+#invalid{color:#854a11;background:#fff7ea;border:1px solid #e9c49a;border-radius:12px;padding:15px}
+@media(min-width:901px) and (max-height:1050px){
+ .chart-tools{padding:5px 12px}
+ .df-toggle{margin-top:3px}
+ .method,.compare .method{padding:6px 10px;gap:1px}
+ .compare .graphhead{padding-top:7px}
+ .compare .decision p{font-size:13px}
+ .compare .decisionline{font-size:16px}
+ .compare .stats{padding:6px 0}
+}
+@media(max-width:740px){
+ .formula strong{width:100%}
+ .formula .equation{font-size:19px}
+ .chart-tools{padding:9px;gap:6px;justify-content:space-between}
+ .chart-tools button,.chart-tools .modes button{font-size:12px;padding:6px}
+ #reveal{min-width:0}
+ .method{padding:9px}
+ .method b,.method small,.method .verdict{font-size:12px}
+ .method .numeric{font-size:15px}
+ .param:last-child{grid-column:1/-1}
+ .param:last-child .valuehead .field-label{width:auto}
+ .legend{margin:0 12px 12px;gap:6px 10px}
+}
+@media(max-width:385px){
+ .chart-tools{justify-content:center}
+ .method b{min-height:2.9em}
+}
+@media(min-width:1000px){
+ .compare .calculation{display:grid;grid-template-columns:1fr auto}
+ .compare .hypotheses{grid-column:1/-1}
+ .compare .chart-tools{border:0;background:#edf2e9;padding:4px 14px}
+ .compare .formula{display:flex;align-items:center;justify-content:space-evenly;gap:12px}
+ .compare .valuehead label{font-size:13px}
+ .compare .valuehead .number{font-size:16px}
+}
+@media(min-width:1191px) and (max-height:1050px){
+ main:has(.compare) .intro{margin:8px 0}
+ .compare .controls{padding:6px 14px}
+ .compare .params{gap:9px}
+ .compare .cardhead h2{font-size:21px}
+ .compare .cardhead button{padding:0 6px}
+ .compare .method{padding:5px 8px}
+ .compare .decision p{line-height:1.35}
+ .compare .decision{padding:6px 10px}
+ .compare .decisionline{margin-bottom:1px}
+ .compare .formula{padding:5px 15px}
+}
+@container (max-width:720px){
+ #layout:not(.compare) .hypotheses{grid-template-columns:1fr;justify-items:center}
+ #layout:not(.compare) .hypothesis{grid-column:auto}
+ .hypotheses select{justify-self:center}
+ .formula{display:flex;flex-wrap:wrap;justify-content:center;text-align:center}
+}
+@media(max-width:385px){
+ .compare .hypothesis{grid-template-columns:1fr auto 1fr}
+ .compare .hypothesis b{grid-column:1/-1;text-align:center}
+}
+@media(min-width:901px){
+ .compare .valuehead{align-items:flex-start}
+ .compare .field-title{align-items:flex-start}
+ .compare .info-wrap{margin-top:1px}
+ .compare .valuehead{min-height:41px}
+ .compare .range{margin-top:5px}
+ .compare .hypothesis b{position:absolute;clip-path:inset(50%);width:1px}
+ .compare .hypothesis{padding:0 clamp(5px,2vw,30px)}
+ .compare .legend{column-gap:7px}
+ .compare .legend .line,.compare .legend .dashed{width:16px}
+ .compare .legend>span{gap:4px}
+ .compare .calculation{align-items:center}
+ .compare .stats{grid-template-columns:1fr .86fr 1.22fr}
+}
+@media(min-width:901px) and (max-width:1190px){
+ .compare .valuehead{min-height:74px}
+ .compare .range{margin-top:10px}
+}
+@media(min-width:1150px){
+ .compare .calculation{grid-template-columns:1fr auto 1fr;background:#edf2e9}
+ .compare .hypotheses{background:var(--card)}
+ .compare .formula{display:contents}
+ .compare .formula strong{padding-left:18px}
+ .compare .equation{padding:5px 0}
+ .compare .chart-tools{justify-self:end;padding-left:0;gap:6px}
+}
+@media(min-width:901px) and (max-height:1050px){
+ .intro{margin:8px 0}
+ .compare .controls{margin-bottom:7px}
+ .compare .calculation{margin-bottom:7px}
+ .compare .legend{margin-bottom:5px}
+ .decision{padding-block:8px}
+}
+@media(max-width:540px){
+ .params .param:nth-child(4) .valuehead label{min-height:38px}
+ .stats{grid-template-columns:1fr .82fr 1.22fr}
+
+}
+/* Ders örnekleri ve model */
+.lessons{margin-left:auto;display:flex;align-items:center;gap:7px;position:relative;color:var(--green)}
+.lessons svg{position:absolute;left:10px;pointer-events:none}
+.lessons select,.modelTools select{background:var(--card);color:var(--green);border:1px solid #a8bdb4;border-radius:8px;font-weight:600;padding:7px 9px;font-size:14px;max-width:100%;cursor:pointer}
+.lessons select{padding-left:34px;width:198px}
+.lessons:has(option:checked:not([value=""])) select{width:240px}
+.case{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fdf7e8;border-color:#e9d9b6;color:#6d4a1c;padding:12px 18px;margin-bottom:12px;font-size:14px}
+.case div{flex:1 1 420px}.case small{font-size:12px}.case > button{border-color:#d8c8aa;font-size:13px}
+#layout>section{min-width:0}
+.explore{position:relative;margin-bottom:9px}
+.explore summary{font-size:14px;padding:10px 0;width:100%}
+.check{cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green)}
+.check input{accent-color:var(--green);width:16px;height:16px;margin:0;flex:none}
+.normalSetting{display:flex;align-items:center;gap:5px;padding-top:11px;margin-top:11px;border-top:1px solid var(--border)}
+.normalCheck{font-size:12.5px;gap:6px;text-wrap:balance}
+.normalCheck input{appearance:none;height:18px;width:30px;border-radius:12px;padding:3px;background:#82928f;cursor:pointer}
+.normalCheck input::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:white}
+.normalCheck input:checked{background:var(--green)}
+.normalCheck input:checked::before{transform:translateX(12px)}
+.compare .normalSetting{margin-top:6px;padding-top:6px}
+.compare .normalCheck{font-size:12px;line-height:1.25}
+.modelBody{padding:10px 0 15px;border-top:1px solid var(--border);font-size:14px}
+.modelBody small{color:var(--muted);font-size:13px}
+.modelBody small{display:block;margin-top:4px}
+.modelTools{display:flex;gap:7px;align-items:center}
+.modelTools label{min-width:0;text-wrap:balance}
+.modelTools label,.modelTools select,.choiceTitle{font-size:15px;font-weight:700}
+.modelTools select{padding:4px 8px}
+.modelBody{container-type:inline-size}
+.eqs{padding:9px 14px;border-radius:9px;background:#f1f5ee;margin:10px 0 14px;display:grid;grid-template-columns:minmax(155px,31%) max-content max-content minmax(0,1fr);column-gap:9px}
+.regRow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;row-gap:4px;padding:7px 0}
+.regRow+.regRow{border-top:1px solid #dce6dc}
+.eqs b{font-size:15px;font-weight:700;color:#243f3b;align-self:center;text-wrap:balance}
+.regRow>div{font:italic 20px/1.55 'Times New Roman',serif}
+.regRow .lhs{text-align:right;white-space:nowrap}
+.regRow .equals{font-style:normal}
+@container(min-width:721px) and (max-width:925px){
+ .eqs:has(.regRow:nth-child(4)){grid-template-columns:26% max-content max-content minmax(0,1fr)}
+ .eqs:has(.regRow:nth-child(4)) .regRow>div{font-size:18px}
+}
+.regRow .rhs{min-width:0}
+.eqs sub{font-size:.72em;vertical-align:-.24em;line-height:0}
+.eqs span{white-space:nowrap}
+mark{background:#cbe7d8;color:#074b3a;border-radius:5px;padding:2px 3px;font-weight:700}
+.yhat{display:inline-block;position:relative;line-height:1}
+.yhat:before{content:'';position:absolute;left:0;right:0;bottom:1em;height:.24em;background:currentColor;clip-path:polygon(0 80%,50% 0,100% 80%,100% 100%,50% 36%,0 100%)}
+@container(max-width:720px){
+ .eqs{grid-template-columns:max-content max-content minmax(0,1fr);column-gap:6px}
+ .eqs b{grid-column:1/-1}
+ .regRow>div{font-size:18px}
+}
+@container(max-width:400px){
+ .regRow>div{font-size:16px}
+ .eqs{column-gap:4px}
+ .modelTools{justify-content:center}
+}
+.choiceHeading{display:flex;align-items:center;justify-content:center;gap:7px}
+.choiceTitle{text-align:center;text-wrap:balance}
+#choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px auto;max-width:780px}
+#choices button{padding:6px 8px;font-size:14px;min-height:40px;min-width:0}
+#choices.free{flex-wrap:nowrap}
+#choices.free button{flex:0 1 clamp(48px,20cqi,68px)}
+#choices.free button[data-index="j"]{margin-right:clamp(6px,2.5cqi,12px)}
+#choices:not(.free) button{flex:0 1 calc((100% - 16px)/3);max-width:180px}
+@container(max-width:470px){#choices:not(.free) button{flex-basis:100%;max-width:100%;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+ #choices:not(.free) small{margin:0 0 0 4px}}
+#choices .coef{font-size:19px}
+#choices small{font-variant-numeric:tabular-nums}
+#choices [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#choices [aria-pressed=true] small{color:white}
+#dfValue{width:4.6ch}
+.param:nth-child(-n+3) .number input{width:6.9ch;font-size:16px}
+.graph{--normal-curve:#3449ce}
+.normalHeading{display:flex;align-items:center;gap:6px;flex-basis:100%;font-weight:700;color:var(--ink);font-size:14px;margin-bottom:2px}
+.normalHeading .tooltip{color:white}
+.method small b,.compare .method small b{font:inherit;font-weight:700;color:#284640}
+.generalRule{margin-bottom:13px}
+.rulePair{display:flex;justify-content:center;gap:5px 10px;flex-wrap:wrap;align-items:baseline;margin-top:7px}
+.rulePair span{font-weight:700;white-space:nowrap}
+.normalRead{padding:8px 16px;font-size:13px;display:flex;gap:3px 16px;flex-wrap:wrap;background:#f8f6f0;border-top:1px solid var(--border);color:#365967}
+.normalRead>b:before{content:'';display:inline-block;vertical-align:middle;width:20px;border-top:2px solid;margin-right:5px}
+.normalRead>b+b{color:var(--normal-curve)}.normalRead>b+b:before{border-top-style:dashed}
+.normalRead>b{font-weight:600}
+.compare .normalRead>b{font-size:13px}
+.ci-switch{margin-top:13px;padding:9px 0 2px;border-top:1px solid var(--border)}
+.ci-set{margin:14px auto 0;max-width:680px}.ci-set small,.interval-body>p{font-size:inherit;color:inherit}
+.ci-row{display:grid;grid-template-columns:40px 1fr;gap:6px;padding:7px 0;font-size:13px;color:var(--green)}
+.ci-row b{margin-top:-7px;font-size:15px}
+.ci-track{background:#e2e7df;position:relative;height:3px}
+.ci-track span{position:absolute;top:-2px;height:7px;background:var(--green);border-radius:2px}
+.ci-track i{position:absolute;top:-8px;height:19px;border-left:2px dashed #ad5210}
+.limits{text-align:center;font:17px/1.3 'Times New Roman',serif;margin-top:8px}
+@media(min-width:901px){
+ .compare .param:nth-child(-n+3) .number input{font-size:14px}
+ .compare .field-title{gap:3px}
+ .compare .valuehead{gap:3px}
+ .compare .valuehead label{font-size:12.5px}
+ .compare .hint{white-space:nowrap;font-size:11px}
+ .compare .model-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(min-width:901px) and (max-height:1050px){
+ .intro{margin:7px 0}.controls{padding:15px 19px}.param{padding:14px 0}
+ .explore{margin-bottom:7px}.explore summary{padding:7px 0}
+ .compare .param:last-child{display:flex;flex-direction:column}
+ .compare .df-toggle{align-self:flex-start}
+ .graphhead{padding-top:12px}.legend{margin-bottom:7px}.hypotheses{padding-block:9px}
+ .calculation{margin-bottom:7px}
+}
+@media(max-width:1100px){
+ .formula .equation{font-size:19px}
+ .compare .hypothesis>span{font-size:16px}
+}
+@media(max-width:900px){
+ .compare .params{gap:8px}
+ .compare .param:nth-child(5){grid-column:1/-1}
+ .compare .hypothesis{flex-wrap:wrap}
+ .compare .param{min-width:0}
+}
+@media(max-width:740px){
+ header>div{flex-wrap:wrap;gap:2px;padding-block:3px 9px}
+ .lessons{width:100%}.lessons select,.lessons:has(option:checked:not([value=""])) select{width:100%}
+ .explore summary{max-width:100%}
+ .field-label{max-width:100%}
+ .formula .equation{font-size:clamp(15px,4vw,19px);line-height:1.8}
+ .hypothesis{gap:6px}
+ .compare .hypothesis{grid-template-columns:1fr auto 1fr}
+ .compare .hypothesis b{grid-column:1/-1;text-align:center}
+
+ .eqs{padding:8px}
+ .modelTools label{font-size:14px}
+ .valuehead{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .compare .hypothesis>span,.hypothesis>span{font-size:14px}
+ .hypotheses,.compare .hypothesis{padding-inline:6px}
+ .intro h1{font-size:30px}
+ .modes button{font-size:12px}
+ .number{font-size:15px}
+ .field-title{gap:2px}
+}
+
+
+.compare .cardhead{flex-wrap:wrap;row-gap:3px}
+@media(min-width:901px) and (max-height:1000px){
+ .method,.compare .method{padding-block:4px}
+ .legend,.compare .legend{margin-bottom:4px}
+ .graphhead{padding-top:8px}
+ .decision,.compare .decision{padding-block:6px}
+ .stats{padding-block:6px}
+}
+@media(min-width:1191px) and (max-height:930px){
+ .compare .method .verdict{font-size:12px}
+ .compare .formula .equation{font-size:20px}
+ .compare .hypotheses{padding-block:5px}
+ .compare .decision p{line-height:1.32}
+ .compare .method{padding-block:3px}
+ .compare .legend{margin-bottom:3px}
+ main:has(.compare) .intro{margin:5px 0}
+}
+@media(min-width:901px) and (max-height:1050px){
+ .compare .cardhead{margin-bottom:4px}
+}
+.explore:has(#modelPanel[hidden]){display:none}
+.model-fields{container-type:inline-size;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}
+.model-fields label{white-space:nowrap;min-width:0}
+@container(max-width:252px){.model-fields .long-count{display:none}}
+@container(max-width:186px){.model-fields label{font-size:11px}}
+@container(max-width:165px){.model-fields label{grid-column:1/-1}}
+.df-axis{position:relative;height:24px;margin:8px 0 2px;cursor:pointer;touch-action:none;user-select:none}
+#dfAxis #df{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.df-rail{position:absolute;inset:calc(50% - 2.5px) 8.5px auto;height:5px;border-radius:10px;background:linear-gradient(to right,var(--green) var(--df-pos),#dde3dc var(--df-pos))}
+.df-rail span{position:absolute;left:var(--df-pos);top:50%;transform:translate(-50%,-50%);width:17px;height:17px;border:3px solid var(--card);outline:1px solid var(--green);border-radius:50%;background:var(--green);box-shadow:0 1px 4px #183e3324}
+#df:focus-visible+.df-rail span{outline:3px solid #de9737;outline-offset:2px}
+.df-ticks{container-type:inline-size;position:relative;height:16px;margin:0 8.5px;display:block}
+.df-ticks span{position:absolute;transform:translateX(-50%)}
+.df-ticks span:last-child{transform:translateX(calc(-100% + 8px))}
+@container(max-width:220px){.df-ticks span:nth-child(4){display:none}}
+.compare .df-axis{margin-top:0}
+@media(min-width:1191px){.compare .df-axis{margin-top:-4.5px}}
+@media(max-width:1190px){.compare .df-axis{margin-top:1px}}
+/* V4 • chart keys, contextual explanations and confidence limits */
+.null-symbol{font-size:1.08em;white-space:nowrap}
+.null-symbol sub{font-size:.86em;line-height:0;vertical-align:-.22em}
+.singleTools .chart-tools{width:100%;justify-content:space-between}
+.singleTools{padding-right:18px}
+.sample{display:inline-block;width:20px;border-top:2.5px solid}
+.density{color:#365967}
+.normalKey{color:var(--normal-curve)}
+.normalKey .sample{border-top:3px dashed var(--normal-curve)}
+.observed,.resultt,.tValue{color:var(--t-stat)}
+.observed .line{border-color:currentColor}
+.cutoff{color:var(--critical)}
+.shading{color:var(--red)}
+.p-view .shading{color:var(--p-area)}
+.tailSum{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;color:var(--p-area);background:#f5effb;padding:8px 12px;margin:0 14px 12px;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.tailSum span{text-align:center}
+.tailSum span b{display:block;font-size:15px}
+.tailSum .sumTotal{font-size:15px;font-weight:700;padding:4px 10px;border-radius:6px;background:#e9dcf6}
+.tooltip{font-weight:400;text-align:left;white-space:normal;overscroll-behavior:contain}
+.tooltip strong,.tooltip em{display:block;margin-bottom:8px}
+.tooltip strong{color:#fff;font-size:15px;line-height:1.35}
+.tooltip em{font-size:12.5px;color:#d7ece3;line-height:1.4}
+.methodTitle{display:flex;align-items:center;gap:6px}
+.methodTitle b{min-height:0}
+.method{min-width:0;grid-template-columns:minmax(0,1fr)}
+.method .numeric{overflow-wrap:anywhere}
+.interval summary .info-wrap{display:inline-block;vertical-align:middle;margin-left:8px}
+.interval .tooltip{cursor:auto}
+.ci-range>span{white-space:normal;overflow-wrap:anywhere}
+.ci-range>span:nth-child(2){white-space:nowrap}
+.ci-line{max-width:810px;margin-inline:auto}
+.limits{font-variant-numeric:tabular-nums}
+@container(max-width:400px){.ci-range{gap:.3em}.ci-range>span:first-child,.ci-range>span:last-child{text-wrap:balance}}
+@media(max-width:480px){.singleTools{padding-inline:10px}.singleTools .chart-tools{justify-content:center}.tailSum{margin-inline:8px;gap:4px 10px}}
+/* Notation, examples and decision rules */
+.hypSymbol{display:inline-block;white-space:nowrap;line-height:1}
+.hypSymbol sub{font-size:.86em;vertical-align:-.22em;line-height:0}
+.exampleName{display:inline-flex;align-items:center;gap:7px}
+.case .tooltip{color:white}
+.tableLink{display:block;margin-top:12px;padding:8px 10px;background:#ecfaf4;border-radius:6px;color:#0e4938;font-weight:700;text-align:center}
+.tableLink:focus-visible{outline:3px solid #f1c573}
+#variables{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin:0 auto 15px;padding:0 12px 12px;border-bottom:1px solid var(--border);color:#294742;font-size:15px;line-height:1.5}
+#variables>div{display:flex;gap:6px;align-items:baseline}
+#variables dt{font:inherit;font-weight:700;color:var(--ink)}
+#variables dd{margin:0}
+#variables dt:after{content:":"}
+.eqs .estimatePair{display:inline-grid;justify-items:center;vertical-align:baseline;line-height:1.3}
+.eqs .seBelow{font-size:.8em;font-style:normal;color:#41625d;line-height:1.15;padding-block:3px}
+.eqs .rhs:has(.estimatePair){line-height:1.55}
+#choices:not(.free) button{display:grid;flex:0 1 clamp(68px,27cqi,122px);gap:2px;justify-items:center;align-items:baseline;padding:7px 3px}
+#choices:not(.free) small{display:block;margin:0;line-height:1.2}
+#choices .pointValue{font-size:15px;line-height:1.15;font-variant-numeric:tabular-nums}
+.method .numeric{display:flex;flex-wrap:nowrap;white-space:nowrap;column-gap:.4em;align-items:baseline}
+.method .substitution{max-width:100%;font-variant-numeric:lining-nums tabular-nums}
+.method .tooltip b{font:inherit;color:inherit}
+.methodTitle b{min-height:0}
+@container(max-width:470px){
+ #variables{padding-inline:0;display:grid;gap:3px}
+ #variables>div{display:grid;grid-template-columns:65px 1fr}
+ .regRow .rhs:has(.estimatePair){line-height:1.65}
+ #choices:not(.free) button{flex:1 1 0;max-width:108px}
+ #choices .pointValue,#choices:not(.free) small{font-size:13px}
+}
+.decisionline{display:block}
+.graph{--critical:#856400;--region-fill:#e5a4a1;--p-area:#64348a;--section-size:15px}
+.graph .statHead small,.graph .methodTitle>b,.graph .normalHeading{
+ font:700 var(--section-size)/1.25 var(--sans);color:var(--ink);min-height:0
+}
+.graph .stat>b{font-size:18px;line-height:1.45;font-variant-numeric:tabular-nums}
+.stat:first-child>b,.graph .stat:first-child .statHead small{color:var(--critical)}
+.stat:nth-child(2)>b,.graph .stat:nth-child(2) .statHead small{color:var(--p-area)}
+.stat:last-child>b,.graph .stat:last-child .statHead small{color:var(--red)}
+.graph .statHead{gap:5px;margin-bottom:2px}
+.graph .methods,.graph .stats{container-type:inline-size}
+.graph .stats{grid-template-columns:1.16fr .84fr 1.22fr}
+.statHead small{text-wrap:balance}
+.graph .methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+.graph .method{padding:11px 16px;gap:4px}
+.graph .method small,.graph .method .verdict{font-size:14px}
+.graph .method .numeric{font-size:18px;line-height:1.26}
+@container(max-width:640px){
+ .graph .method{grid-column:1/-1;padding:9px 13px;gap:3px}
+ .method+.method{border-left:0;border-top:1px solid var(--border)}
+ .graph .statHead{min-height:22px}
+ .graph .stat,.graph .stat:first-child{padding:0 8px}
+ .graph .stat>b{font-size:17px}
+}
+@container(max-width:440px){
+ .graph .statHead small{font-size:14px}
+ .graph .statHead{gap:3px}
+ .graph .stat,.graph .stat:first-child{padding:0 6px}
+ .graph .stat>b{font-size:16px}
+ .graph .stat:last-child>b{font-size:15px}
+}
+@container(max-width:385px){.graph .statHead{min-height:36px}}
+@container(max-width:322px){
+ .graph .stat,.graph .stat:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border:0;padding:3px 12px}
+ .graph .statHead{min-height:0;margin:0}
+ .graph .statHead small{font-size:15px}
+ .graph .method{padding-inline:9px}
+ .graph .method .numeric{font-size:17px}
+}
+.graph .method small,.graph .method .numeric{color:var(--ink)}
+.cValue{color:var(--critical)}
+.pValue{color:var(--p-area)}
+.alphaValue{color:var(--red)}
+.graph .normalHeading,.graph .methodTitle>b,.graph .interval>summary,.graph .ci-switch{
+ color:var(--green);font-family:var(--sans);font-size:var(--section-size);font-weight:700
+}
+.graph .ci-switch{line-height:1.4;gap:8px}
+.graph .ci-switch input{flex:none;width:16px;height:16px;margin:0}
+@media(min-width:901px){
+ .compare .graph .methods{display:flex;flex-wrap:wrap;gap:1px;background:var(--border)}
+ .compare .graph .method{
+  background:#fafbf7;flex:1 1 min-content;min-width:0;max-width:100%;
+  border:0;padding:9px 7px;gap:4px;grid-template-columns:minmax(min-content,1fr)
+ }
+ .compare .graph .methodTitle{white-space:nowrap;gap:4px}
+ .compare .graph{--section-size:14px}
+ .compare .graph .method small,.compare .graph .method .verdict{font-size:13px;line-height:1.35}
+ .compare .graph .method small{white-space:nowrap}
+ .compare .graph .method .numeric{font-size:clamp(14px,1.15vw,16px);width:max-content;column-gap:.22em}
+ .compare .graph .method .substitution{max-width:none}
+}
+
+/* V5: Dokunma alanlarını simgelerin boyutunu değiştirmeden genişlet. */
+@media (any-pointer:coarse), (max-width:900px){
+ .info{position:relative;touch-action:manipulation}
+ .info::before{
+  content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;
+  transform:translate(-50%,-50%);border-radius:50%
+ }
+ .valuehead .number,.modelTools select,.normalCheck{position:relative}
+ .param .info::before{left:auto;right:-1px;transform:translateY(-50%)}
+ .valuehead .number{z-index:1}
+ .interval summary{position:relative;padding-right:46px;min-height:46px}
+ .interval summary .info-wrap{
+  position:absolute;right:0;top:0;bottom:0;width:40px;margin:0;
+  display:flex;align-items:center;justify-content:center
+ }
+}
+@media(max-width:350px){
+ .alpha-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .alpha-presets button{min-width:0;padding:5px 0}
+}
+</style>
+</head>
+<body>
+<header><div><a class="author" href="https://omerkara.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Dr. Ömer Kara’nın kişisel web sitesi (yeni sekmede açılır)">Dr. Ömer Kara</a>
+<label class="lessons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14Z"/></svg>
+<select id="lesson" aria-label="Çalışma biçimi veya ders örneği"><option value="">Serbest Çalışma</option><optgroup id="exampleGroup" label="Ders Örnekleri"></optgroup></select></label></div></header>
+<main>
+<div class="intro"><h1><span id="kind">Çoklu</span> Doğrusal Regresyonda <i>t</i>-Testi</h1><div class="modes" role="group" aria-label="Grafik görünümü"><button id="single" aria-pressed="true"><span aria-hidden="true">▣</span> Tek Test</button><button id="compare" aria-pressed="false"><span aria-hidden="true">▥</span> Üç Testi Karşılaştır</button></div></div>
+<div class="card case" id="lessonBar" hidden><div><span class="exampleName"><b id="lessonName"></b><span class="info-wrap">
+<button class="info" type="button" aria-label="Ders örneğini sıfırlama ve serbest çalışma" aria-expanded="false" aria-describedby="lessonHelp">i</button>
+<span class="tooltip" role="tooltip" id="lessonHelp" hidden><strong>Ders Örneği</strong>Test Ayarları’ndaki <b>Sıfırla</b> butonu, seçili modelin tahminlerini, standart hatalarını ve test ayarlarını dersteki başlangıç değerlerine döndürür. Tek Test veya Üç Testi Karşılaştır seçiminiz korunur.<br><br><b>Serbest Çalış</b> butonu, örnekten çıkar ve kendi değerlerinizi girebileceğiniz Serbest Çalışma ekranını açar.</span></span></span>
+<p id="lessonText">Bu örnek, derste kullanılan modelin değerleriyle açılır.</p><small id="lessonStatus" role="status"></small></div><button id="exitCase">Serbest Çalış</button></div>
+<div id="layout">
+<section class="card controls" aria-labelledby="paramTitle"><div class="cardhead"><h2 id="paramTitle">Test Ayarları</h2><button class="reset" id="reset" title="Başlangıç değerlerine dön"><span aria-hidden="true">↺</span> Sıfırla</button></div><div id="params" class="params"></div></section>
+<section aria-label="Test sonuçları">
+<div class="explore card">
+ <details id="modelPanel">
+  <summary>Model, ARF ve ÖRF</summary>
+  <div class="modelBody">
+   <div class="modelTools">
+    <label for="dimension">Bağımsız Değişken Sayısı (k)</label>
+    <select id="dimension"><option>1</option><option>2</option><option>3</option></select>
+    <div class="info-wrap">
+     <button type="button" class="info" aria-label="Bağımsız değişken sayısı hakkında bilgi" aria-describedby="help-dimension" aria-expanded="false">i</button>
+     <div id="help-dimension" class="tooltip" role="tooltip" hidden>Bu uygulamada <i>k</i> en fazla 3 olabilir.<br><br>Seçtiğiniz <i>k</i> değerine göre model, Anakütle Regresyon Fonksiyonu (ARF), Örneklem Regresyon Fonksiyonu (ÖRF) ve sınanabilecek eğim parametreleri otomatik olarak güncellenir.<span id="fixedDimension" hidden><br><br>Ders örneklerinde <i>k</i> sabittir. Farklı bir değer seçmek için <b>Serbest Çalış</b> düğmesine basın.</span></div>
+    </div>
+   </div>
+   <div class="eqs" id="eqs"></div>
+   <dl id="variables" hidden></dl>
+   <div class="choiceHeading">
+    <strong class="choiceTitle" id="choiceTitle">Test Edilecek Anakütle Parametresi</strong>
+    <div class="info-wrap">
+     <button class="info" type="button" aria-label="Test edilecek anakütle parametresi hakkında bilgi" aria-expanded="false" aria-describedby="help-choice">i</button>
+     <div class="tooltip" id="help-choice" role="tooltip" hidden></div>
+    </div>
+   </div>
+   <div id="choices" role="group" aria-labelledby="choiceTitle"></div>
+  </div>
+ </details>
+</div>
+<div class="calculation card">
+ <div class="hypotheses" id="hypotheses"></div>
+ <div class="formula"><strong>Hesaplanan t İstatistiği</strong><div class="equation" id="formula"></div></div>
+ <div class="chart-tools" id="chartTools">
+  <div class="modes" role="group" aria-label="Grafikte gösterilen alan">
+   <button id="criticalArea" aria-pressed="true">Kritik Değer</button>
+   <button id="pArea" aria-pressed="false">p-değeri</button>
+  </div>
+  <button id="reveal" aria-pressed="false">Kararı Gizle</button>
+ </div>
+</div>
+<p id="invalid" role="alert" hidden></p>
+<div class="graphs" id="graphs"></div>
+</section>
+</div></main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = (v,d=2) => v.toFixed(d).replace('-','−');
+const coefficient=(i,hat=false)=>`<span class="coef">${hat?'<span class="hat">β</span>':'β'}<sub>${i}</sub></span>`;
+let index='j',parameter=coefficient(index),estimate=coefficient(index,true),standardError='se('+estimate+')';
+const precise=v=>fmt(v,Math.max(2,((+v.toFixed(4)).toString().split('.')[1]||'').length));
+const alphaSymbol=`<svg class="alpha-symbol" role="img" aria-label="alfa" viewBox="0 0 20 16">
+ <title>α</title>
+ <path d="M18 2 C15 8 12 14 6.5 14 C0 14 1.4 2 8 2 C14.5 2 12.5 14 18 14"
+  stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+</svg>`;
+const maxDf=5000, maxK=3, defaultK=2, defaultN=20+defaultK+1;
+const settings = [
+ {id:'beta',label:'Parametre Tahmini',symbol:estimate,min:-5,max:5,step:0.0001,start:0.25,digits:2},
+ {id:'se',label:'Standart Hata',symbol:standardError,min:0,max:2,step:0.0001,start:0.10,digits:2},
+ {id:'target',label:'Mevcut Durum',hint:'H₀’da sınanan değer',symbol:parameter,min:-5,max:5,step:0.0001,start:0,digits:2},
+ {id:'alpha',label:'Anlamlılık Düzeyi',symbol:alphaSymbol,min:0.1,max:10,step:0.1,start:5,digits:1},
+ {id:'df',label:'Serbestlik Derecesi',symbol:'s.d.',min:1,max:maxDf,step:1,start:20,digits:0}
+];
+// Tanımlar, deneme değerleri değiştiğinde de aynı kalır.
+const hyp=html=>html.replace(/H([₀₁])/g,(_,n)=>'<span class="hypSymbol">H<sub>'+(n==='₀'?0:1)+'</sub></span>');
+const helpText={
+ beta:`Sıradan En Küçük Kareler (SEKK) yöntemiyle ${parameter} anakütle parametresi için elde ettiğimiz değere <b>parametre tahmini</b> denir. Bu değeri Örneklem Regresyon Fonksiyonunda (ÖRF) ${estimate} ile gösteririz.<br><br><i>j</i> bağımsız değişken indeksidir ve <span class="nowrap"><i>j</i> = 1, 2, …, <i>k</i></span> değerlerini alır. Örneğin ${coefficient(1,true)}, birinci bağımsız değişkene ait eğim parametresini tahmin eder.<br><br>Bu uygulamada <i>k</i> en fazla 3 olabilir. Üç bağımsız değişkenli bir modelde <span class="nowrap"><i>j</i> = 1, 2, 3</span> olur.<br><br>${coefficient(0)} sabit terimdir. Bu uygulamada yalnızca eğim parametreleri seçilebilir.`,
+ se:`${estimate} tahmincisinin örnekleme dağılımının standart sapmasını tahmin ederiz. Elde ettiğimiz değere <b>standart hata</b> denir ve bu değeri ${standardError} ile gösteririz.<br><br>Standart hata küçüldükçe tahminin hassasiyeti artar.`,
+ target:`Bu uygulamada <b>mevcut durum</b>, H₀ hipotezinde ${parameter} anakütle parametresi için sınanan değeri ifade eder.<br><br>t-ist hesaplanırken bu değer ${estimate}’den çıkarılır.`,
+ alpha:'H₀ doğruyken H₀’ı reddetme olasılığıdır <span class="nowrap">(I. Tip Hata).</span><br><br>Örneğin %5 anlamlılık düzeyinde <span class="nowrap">(α = 0.05)</span>, H₀ doğruyken farklı örneklemlerle 100 kez hipotez testi yaptığımızda ortalama 5 kez H₀’ı yanlışlıkla reddederiz.',
+ df:'Serbestlik derecesi bağımsız bilgi sayısını ifade eder.<br><br>Sabit terimli modelde <i>n</i> gözlem sayısı, <i>k</i> bağımsız değişken sayısı, <i>k</i> + 1 tahmin edilen parametre sayısıdır.<br><br><b>s.d. = n − (k + 1) = n − k − 1</b><br><br>Bu uygulamada <i>k</i> en fazla 3 olabilir.'
+};
+const pct = value => '%'+Number(value.toFixed(2));
+const targetLabel = value => value===0?'0':precise(value);
+function display(cfg,value){
+ if(cfg.id==='target')return targetLabel(value);
+ return cfg.id==='alpha'?pct(value):cfg.digits?precise(value):fmt(value,0);
+}
+// The native range stores the real integer. Only its visual position is logarithmic.
+const dfPosition=v=>100*Math.log(v)/Math.log(maxDf);
+function fitPercent(field){
+ const value=field.value;
+ const digits=value.length-(/[.,]/.test(value) ? 0.5 : 0);
+ field.style.width=(Math.max(1,Math.min(4,digits))+0.15)+'ch';
+}
+for(const cfg of settings){
+ const box=document.createElement('div');
+ box.className='param';
+ box.innerHTML=`
+  <div class="valuehead">
+   <div class="field-label">
+    <div class="field-title">
+     <label for="${cfg.id}">${cfg.label}: <small class="math">${cfg.symbol}</small></label>
+     <div class="info-wrap">
+      <button type="button" class="info" aria-label="${cfg.label} hakkında bilgi" aria-describedby="help-${cfg.id}" aria-expanded="false">i</button>
+      <div id="help-${cfg.id}" class="tooltip" role="tooltip" hidden>${hyp(helpText[cfg.id])}</div>
+     </div>
+    </div>
+    ${cfg.hint?'<span class="hint" id="target-hint">('+cfg.hint.replace('H₀','<span class="null-symbol">H<sub>0</sub></span>')+')</span>':''}
+   </div>
+   <span class="number">${cfg.id==='alpha'?'%':''}<input id="${cfg.id}Value" type="text"
+    aria-label="${cfg.hint||cfg.label} sayısal girişi" inputmode="${cfg.digits?'decimal':'numeric'}" autocomplete="off"></span>
+  </div>
+  <input type="range" class="range" id="${cfg.id}" ${cfg.hint?'aria-describedby="target-hint"':''} min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${cfg.start}">
+  <div aria-hidden="true" class="ends"><span>${display(cfg,cfg.min)}</span><span>${display(cfg,cfg.max)}</span></div>`;
+ if(cfg.id==='df'){
+  const range=box.querySelector('.range'), ends=box.querySelector('.ends');
+  range.outerHTML='<div class="df-axis" id="dfAxis">'+range.outerHTML+'<div class="df-rail" aria-hidden="true"><span></span></div></div>';
+  ends.classList.add('df-ticks');
+  ends.innerHTML=[1,10,100,1000,maxDf].map(v=>`<span style="left:${dfPosition(v)}%">${v}</span>`).join('');
+  box.insertAdjacentHTML('beforeend',`
+   <div id="model" class="model-fields" hidden>
+    <label>Gözlem<span class="long-count"> Sayısı</span> (n)<input id="n" type="number" min="3" step="1" value="${defaultN}" aria-label="Gözlem sayısı n"></label>
+    <label><span title="Bağımsız Değişken Sayısı (k)">Bağımsız D.<span class="long-count"> Sayısı</span> (k)</span><input max="${maxK}" id="k" type="number" min="1" step="1" value="${defaultK}" aria-label="Bağımsız değişken sayısı k"></label>
+    <output id="modelResult" for="n k"></output>
+   </div>
+   <button class="df-toggle" id="modelToggle" aria-expanded="false" aria-controls="model">Modelden Hesapla</button>
+   <div class="normalSetting">
+    <label class="check normalCheck"><input type="checkbox" id="normal" role="switch" aria-describedby="help-normal">Standart Normal Dağılımı Göster</label>
+    <div class="info-wrap">
+     <button type="button" class="info" aria-label="Standart normal dağılımla karşılaştırma hakkında bilgi" aria-describedby="help-normal" aria-expanded="false">i</button>
+     <div id="help-normal" class="tooltip" role="tooltip" hidden>Bu seçeneği açtığınızda standart normal dağılım eğrisi grafiğe eklenir. Serbestlik derecesini artırarak t dağılımının standart normal dağılıma nasıl yaklaştığını görebilirsiniz.<br><br>Bu uygulamada standart normal dağılım yalnızca karşılaştırma için gösterilir. Seçtiğiniz serbestlik derecesi veya anlamlılık düzeyi t tablosunda bulunmasa bile uygulama kritik değeri doğrudan t dağılımından hesaplar. Karar verirken z tablosundaki yaklaşık değeri kullanmaz.</div>
+    </div>
+   </div>`);
+ }
+ if(cfg.id==='alpha'){
+  box.insertAdjacentHTML('beforeend','<div class="alpha-presets" aria-label="Hazır anlamlılık düzeyleri">'+
+   [1,5,10].map(v=>`<button data-alpha="${v}">%${v}</button>`).join('')+'</div>');
+ }
+ $('params').append(box);
+ const field=$(cfg.id+'Value'),slider=$(cfg.id);
+ if(cfg.id==='alpha')field.parentElement.addEventListener('click',e=>{
+  if(e.target!==field)field.focus();
+ });
+ slider.addEventListener('input',()=>{
+  if(cfg.step<0.001)slider.value=(Math.round(Number(slider.value)*100)/100).toFixed(2);
+  update();
+ });
+ if(cfg.step<0.001)slider.addEventListener('keydown',ev=>{
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(ev.key))return;
+  ev.preventDefault();
+  slider.value=Number(slider.value)+(['ArrowUp','ArrowRight'].includes(ev.key)?1:-1)*(ev.shiftKey?0.0001:0.01);
+  update();
+ });
+ field.addEventListener('focus',()=>field.select());
+ field.addEventListener('input',()=>{
+  if(cfg.id==='alpha')fitPercent(field);
+  const raw=field.value.trim().replace('−','-').replace(',','.');
+  const value=Number(raw);
+  const valid=/^-?(?:[0-9]+[.]?[0-9]*|[.][0-9]+)$/.test(raw) && value>=Number(slider.min) && value<=Number(slider.max)
+   && Math.abs(value/cfg.step-Math.round(value/cfg.step))<1e-8;
+  field.setAttribute('aria-invalid',String(!valid));
+  if(valid){slider.value=String(value);update()}
+ });
+ field.addEventListener('keydown',e=>{if(e.key==='Enter')field.blur()});
+ field.addEventListener('blur',()=>{field.removeAttribute('aria-invalid');update()});
+}
+// Use the same 8.5 px inset as the other sliders' 17 px thumbs.
+const dfAxis=$('dfAxis');
+function moveDf(e){
+ const rail=dfAxis.querySelector('.df-rail').getBoundingClientRect();
+ const fraction=Math.min(1,Math.max(0,(e.clientX-rail.left)/rail.width));
+ const next=Math.round(maxDf**fraction);
+ if(next!==Number($('df').value)){
+  $('df').value=next;
+  $('df').dispatchEvent(new Event('input',{bubbles:true}));
+ }
+}
+dfAxis.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ e.preventDefault();
+ $('df').focus({preventScroll:true});
+ dfAxis.setPointerCapture(e.pointerId);
+ moveDf(e);
+});
+dfAxis.addEventListener('pointermove',e=>{if(dfAxis.hasPointerCapture(e.pointerId))moveDf(e)});
+dfAxis.addEventListener('pointerup',e=>{
+ if(dfAxis.hasPointerCapture(e.pointerId)){
+  moveDf(e);
+  dfAxis.releasePointerCapture(e.pointerId);
+  $('df').dispatchEvent(new Event('change',{bubbles:true}));
+ }
+});
+// Tooltips can also be pinned with a click or tap.
+let activeInfo=null, pinned=false, leaveTimer;
+function closeInfo(){
+ clearTimeout(leaveTimer);
+ if(!activeInfo)return;
+ activeInfo.nextElementSibling.hidden=true;
+ activeInfo.setAttribute('aria-expanded','false');
+ activeInfo=null;
+ pinned=false;
+}
+function positionInfo(){
+ if(!activeInfo)return;
+ const b=activeInfo.getBoundingClientRect(),tip=activeInfo.nextElementSibling;
+ if(b.bottom<0||b.top>window.innerHeight){if(document.activeElement!==activeInfo)closeInfo();return}
+ const width=document.documentElement.clientWidth;
+ const x=Math.min(width-tip.offsetWidth-12,Math.max(12,b.left+b.width/2-tip.offsetWidth/2));
+ tip.style.maxHeight='';
+ const space=Math.max(b.top,window.innerHeight-b.bottom)-22;
+ if(space>185)tip.style.maxHeight=space+'px';
+ const below=b.bottom+9;
+ const y=below+tip.offsetHeight+10<=window.innerHeight?below:b.top-tip.offsetHeight-9;
+ tip.style.left=x+'px';
+ tip.style.top=Math.max(8,y)+'px';
+}
+function openInfo(button){
+ clearTimeout(leaveTimer);
+ if(activeInfo===button)return;
+ closeInfo();
+ activeInfo=button;
+ button.setAttribute('aria-expanded','true');
+ button.nextElementSibling.hidden=false;
+ button.nextElementSibling.scrollTop=0;
+ positionInfo();
+}
+function bindInfo(button){
+ const wrap=button.parentElement;
+ wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openInfo(button)});
+ wrap.addEventListener('pointerleave',()=>{
+  if(activeInfo===button&&!pinned&&!wrap.contains(document.activeElement))leaveTimer=setTimeout(closeInfo,180);
+ });
+ button.addEventListener('focus',()=>{openInfo(button);requestAnimationFrame(positionInfo)});
+ wrap.addEventListener('focusout',e=>{
+  if(activeInfo===button&&!wrap.contains(e.relatedTarget))closeInfo();
+ });
+ button.addEventListener('click',event=>{
+  if(button.closest('summary'))event.preventDefault();
+  if(activeInfo===button&&pinned)closeInfo();
+  else{openInfo(button);pinned=true}
+ });
+}
+document.querySelectorAll('.info').forEach(bindInfo);
+document.addEventListener('pointerdown',e=>{if(activeInfo&&!activeInfo.parentElement.contains(e.target))closeInfo()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&activeInfo){
+  if(activeInfo.parentElement.contains(document.activeElement))activeInfo.focus({preventScroll:true});
+  closeInfo();
+ }
+});
+window.addEventListener('resize',positionInfo);
+window.addEventListener('scroll',positionInfo,{passive:true});
+// Lanczos log-gamma and the continued fraction for the regularized incomplete beta.
+function logGamma(x){
+ const co=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+ const z=x-1, t=z+7.5;
+ let sum=0.9999999999998099;
+ co.forEach((c,i)=>{sum+=c/(z+i+1)});
+ return 0.9189385332046727+(z+0.5)*Math.log(t)-t+Math.log(sum);
+}
+function betaFraction(a,b,x){
+ const floor=v=>Math.abs(v)<1e-300?1e-300:v;
+ let c=1,d=1/floor(1-(a+b)*x/(a+1)),h=d;
+ for(let m=1;m<=250;m++){
+  const k=2*m;
+  let term=m*(b-m)*x/((a+k-1)*(a+k));
+  d=1/floor(1+term*d); c=floor(1+term/c); h*=d*c;
+  term=-(a+m)*(a+b+m)*x/((a+k)*(a+k+1));
+  d=1/floor(1+term*d); c=floor(1+term/c);
+  const ratio=d*c; h*=ratio;
+  if(Math.abs(ratio-1)<2e-14)break;
+ }
+ return h;
+}
+function positiveTail(t,df){
+ const a=df/2,b=0.5,x=df/(df+t*t);
+ if(x===1)return 0.5;
+ const scale=Math.exp(logGamma(a+b)-logGamma(a)-logGamma(b)+a*Math.log(x)+b*Math.log1p(-x));
+ return 0.5*(x<(a+1)/(a+b+2)?scale*betaFraction(a,b,x)/a:1-scale*betaFraction(b,a,1-x)/b);
+}
+function critical(prob,df){
+ let low=0,high=1;
+ while(positiveTail(high,df)>prob)high*=2;
+ for(let i=0;i<54;i++){const mid=(low+high)/2;if(positiveTail(mid,df)>prob)low=mid;else high=mid}
+ return (low+high)/2;
+}
+// Integrate the standard normal density on [0,z] using its convergent series.
+function normalCritical(tail){
+ let lo=0,hi=4;
+ for(let i=0;i<46;i++){
+  const z=(lo+hi)/2;
+  let term=z,sum=z;
+  for(let j=1;j<56;j++){term*=z*z/(2*j+1);sum+=term}
+  if(.5-Math.exp(-z*z/2)*sum/Math.sqrt(2*Math.PI)>tail)lo=z;
+  else hi=z;
+ }
+ return (lo+hi)/2;
+}
+const tests={
+ left:{name:'Sol Kuyruk',alt:'<',phrase:'küçük'},
+ two:{name:'Çift Kuyruk',alt:'≠',phrase:'farklı'},
+ right:{name:'Sağ Kuyruk',alt:'>',phrase:'büyük'}
+};
+let mode='single',selected='two',panels=[];
+let showP=false, conceal=false;
+function infoMarkup(id,name){
+ return `<span class="info-wrap"><button class="info" type="button" aria-label="${name}" aria-describedby="${id}" aria-expanded="false">i</button><span class="tooltip" role="tooltip" id="${id}" hidden></span></span>`;
+}
+function build(){
+ if(activeInfo)closeInfo();
+ const tools=$('chartTools');
+ document.querySelector('.calculation').append(tools);
+ $('layout').classList.toggle('compare',mode==='compare');
+ for(const id of ['single','compare'])$(id).setAttribute('aria-pressed',String(mode===id));
+ $('graphs').replaceChildren();
+ $('hypotheses').replaceChildren();
+ panels=[];
+ const keys=mode==='compare'?Object.keys(tests):[selected];
+ for(const key of keys){
+  const test=tests[key];
+  const pair=document.createElement('div');
+  pair.className='hypothesis';
+  pair.innerHTML=(mode==='compare'?'<b>'+test.name+'</b>':'')+
+   '<span><small>Mevcut Durum</small><span class="null"></span></span>'+
+   '<i class="versus">vs.</i>'+
+   '<span><small>Alternatif Durum</small><span class="alt"></span></span>';
+  $('hypotheses').append(pair);
+  const el=document.createElement('article');
+  el.className='graph';
+  el.innerHTML=`
+   ${mode==='compare'?'<div class="graphhead"><h2>'+test.name+' <i>t</i>-Testi</h2></div>':'<div class="graphhead singleTools"></div>'}
+   <div class="plot"></div>
+   <div class="tailSum" hidden></div>
+   <div class="legend"><span class="density"><i class="sample"></i>t Dağılımı</span><span class="normalKey" hidden><i class="sample"></i>Standart Normal Dağılım</span><span class="observed"><i class="line"></i>Hesaplanan t İstatistiği</span><span class="cutoff"><i class="dashed"></i>Kritik Değer (c)</span><span class="shading"><i class="swatch"></i><span></span></span></div>
+   <div class="normalRead" hidden>
+    <div class="normalHeading">Kritik Değer Karşılaştırması${infoMarkup('normal-help-'+key,'Kritik değer karşılaştırması hakkında bilgi')}</div>
+    <b class="tCritical"></b><b class="zCritical"></b>
+   </div>
+   <div class="stats">${['Kritik Değer (c)','p-değeri','Kırmızı Alan ('+alphaSymbol+')'].map((s,i)=>{
+    const id='stat-'+key+'-'+i;
+    const name=['Kritik değer','p-değeri','Ret bölgesi ve anlamlılık düzeyi'][i];
+    return `<div class="stat"><div class="statHead"><small>${s}</small><div class="info-wrap"><button type="button" class="info" aria-label="${name} hakkında bilgi" aria-describedby="${id}" aria-expanded="false">i</button><div id="${id}" class="tooltip" role="tooltip" hidden></div></div></div><b></b></div>`;
+   }).join('')}</div>
+   <div class="methods">${['Kritik Değer Yöntemi','p-değeri Yöntemi'].map((title,i)=>`
+    <div class="method">
+     <div class="methodTitle"><b>${title}</b>${infoMarkup('method-'+key+'-'+i,title+' karar kuralı')}</div>
+     <small></small><span class="numeric"></span><span class="verdict"></span>
+    </div>`).join('')}</div>
+   <div class="challenge" hidden>Bu testte ${hyp('H₀’ı reddeder misiniz?')}</div>
+   <div class="decision"><div class="decisionline"></div><p></p></div>
+   ${key==='two'?`<details class="interval"><summary><span class="intervalTitle">Güven Aralığı</span>${infoMarkup('ci-help','Güven aralığı hakkında bilgi')}</summary><div class="interval-body"></div></details>`:''}`;
+  if(mode==='single')el.querySelector('.graphhead').append(tools);
+  el.querySelectorAll('.info').forEach(bindInfo);
+  $('graphs').append(el);
+  panels.push({key,el,pair});
+ }
+ if(mode==='single'){
+  const menu=document.createElement('select');
+  menu.setAttribute('aria-label','Test türü');
+  for(const [key,test] of Object.entries(tests))menu.add(new Option(test.name+' t-Testi',key));
+  menu.value=selected;
+  menu.addEventListener('change',()=>{selected=menu.value;build();$('hypotheses').querySelector('select').focus()});
+  $('hypotheses').append(menu);
+ }
+ update();
+}
+function chart(key,plot,df,t,crit,extent,p,alpha,labels){
+ const {tLabel,cLabel,pLabel}=labels;
+ const w=Math.max(240,plot.clientWidth),compact=w<510;
+ const short=window.innerWidth>900 && window.innerHeight<=1050;
+ const narrow=w<350;
+ const h=compact?(short?(mode==='compare'&&window.innerHeight<=930?211:220):256):(short?302:338);
+ const margin=compact?20:35,base=h-51;
+ const topY=compact?22:28;
+ // Reserve room above the peak for the t marker, using a common PDF scale across df.
+ const densityAtZero=Math.exp(logGamma((df+1)/2)-logGamma(df/2))/Math.sqrt(df*Math.PI);
+ const peak=(base-topY-26)*densityAtZero/0.4;
+ const left=margin,right=w-margin;
+ const X=v=>left+(v+extent)/(2*extent)*(right-left);
+ const Y=v=>base-peak*Math.exp(-(df+1)/2*Math.log1p(v*v/df));
+ // Lower the marker only as far as the curve beneath its full width allows.
+ const tag='t-ist = '+tLabel,bw=Math.max(65,tag.length*7.3+14);
+ const nearEdge=Math.max(0,Math.min(Math.abs(t),extent)-bw*extent/(right-left));
+ const normalY=v=>base-(base-topY-26)*Math.exp(-v*v/2)/(0.4*Math.sqrt(2*Math.PI));
+ const tagY=topY+Math.max(0,Math.min(compact?11:19,(normalOn?Math.min(Y(nearEdge),normalY(nearEdge)):Y(nearEdge))-topY-22));
+ const points=(a,b,fn=Y)=>{
+  const n=2*Math.max(5,Math.ceil((X(b)-X(a))/2));
+  const result=[];
+  for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;result.push(X(v).toFixed(2)+' '+fn(v).toFixed(2))}
+  return result.join(' L');
+ };
+ const area=(a,b,color)=>'<path d="M'+X(a)+' '+base+' L'+points(a,b)+' L'+X(b)+' '+base+' Z" fill="'+color+'"/>';
+ const txt=(x,y,s,color='#546561',size=12,anchor='middle',weight=500)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+String(s).replaceAll('H₀','H<tspan dy="0.2em" font-size="85%">0</tspan><tspan dy="-0.2em">&#8203;</tspan>')+'</text>';
+ const line=(x1,y1,x2,y2,color,attrs='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+attrs+'/>';
+ const isLeft=key!=='right',isRight=key!=='left';
+ const observation=t===null?'t-ist tanımsız':'t-ist = '+tLabel;
+ const purple=showP && t!==null;
+ const limit=Math.min(extent,Math.abs(t));
+ const lower=key==='two'?-limit:Math.max(-extent,Math.min(t,extent));
+ const upper=key==='two'?limit:lower;
+ let out='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+tests[key].name+' t-Testi, '+observation+', kritik değer c '+(key==='two'?'artı eksi ':key==='left'?'eksi ':'')+cLabel+'">';
+ for(let i=0;i<3;i++){const gy=base-(base-topY-26)*(i+1)/3;out+=line(left,gy,right,gy,'#dce2dc','stroke-dasharray="2 5"')}
+ out+=area(-extent,extent,purple?'#e4e8e9':'#c1d7e9');
+ if(isLeft&&(purple||crit<extent))out+=area(-extent,purple?lower:-crit,purple?'#b491db':'var(--region-fill)');
+ if(isRight&&(purple||crit<extent))out+=area(purple?upper:crit,extent,purple?'#b491db':'var(--region-fill)');
+ out+='<path d="M'+points(-extent,extent)+'" fill="none" stroke="#365967" stroke-width="2.4"/>';
+ if(normalOn)out+='<path class="normalPath" d="M'+points(-extent,extent,normalY)+'" fill="none" stroke="var(--normal-curve)" stroke-width="2.6" stroke-dasharray="9 3 2 3"/>';
+ out+=line(left,base,right,base,'#758781');
+ const cutoffs=key==='two'?[-crit,crit]:[key==='left'?-crit:crit];
+ if(purple && key==='two' && t!==0 && Math.abs(t)<=extent){
+  out+=line(X(-t),Y(-t)-10,X(-t),base+5,'#70429a','stroke-width="2" stroke-dasharray="4 3"');
+ }
+ for(const c of purple?[]:cutoffs){
+  if(Math.abs(c)>extent){
+   out+=txt(c<0?left:right,base+37,(c<0?'← −':'')+cLabel+(c>0?' →':''),'var(--critical)',12,c<0?'start':'end',650);
+   continue;
+  }
+  out+=line(X(c),Math.min(Y(c)-9,base-33),X(c),base+6,'var(--critical)','stroke-width="2" stroke-dasharray="5 4"');
+  const symbol=key==='two'?(c<0?'−c':'+c'):'c';
+  out+=txt(Math.max(49,Math.min(w-49,X(c))),base+37,symbol+' = '+(c<0?'−':'')+cLabel,'var(--critical)',compact?11:13,'middle',650);
+ }
+ const step=extent<=5?(w<300?2:1):Math.pow(10,Math.floor(Math.log10(extent/2)))*(extent/Math.pow(10,Math.floor(Math.log10(extent/2)))>=5?5:2);
+ for(let i=-Math.floor(extent/step);i<=Math.floor(extent/step);i++){
+  const px=X(i*step);out+=line(px,base,px,base+4,'#758781')+txt(px,base+17,fmt(i*step,0),'#576763',11);
+ }
+ out+=txt(w-4,base+16,'t','#294a49',13,'end',650);
+ // Point into the shaded tail, keeping the annotation close to the curve.
+ const xp=X(Math.max(-extent,Math.min(extent,t)));
+ function tailLabel(side){
+  if(!purple&&crit>extent)return txt(side<0?left:right,base-32,side<0?'← Ret bölgesi':'Ret bölgesi →','var(--red)',compact?11:14,side<0?'start':'end',650);
+  if(purple&&Math.abs(t)>extent){
+   if(key!=='two'&&side*t<0)return '';
+   return txt(side<0?left:right,base-46,side<0?'← p alanı':'p alanı →','var(--p-area)',compact?11:14,side<0?'start':'end',650);
+  }
+  const portion=key==='two'?2:1;
+  const cutoff=purple?(side<0?lower:upper):side*crit;
+  const point=side*Math.min(extent,Math.max(0.42*extent,side*cutoff+(extent-side*cutoff)*0.12));
+  const tip=X(point),tipY=base-(base-Y(point))*0.60;
+  const color=purple?'var(--p-area)':'var(--red)';
+  const main=purple?(key==='two'?probabilityLabel(p/2,5):'p-değeri'):'Ret Bölgesi';
+  const caption=purple?(key==='two'?'':pLabel):conceal?pct(alpha/portion):'(H₀ reddedilir)';
+  const size=narrow?11:compact?12:15;
+  const inset=Math.max(size*4,Math.min(w*0.20,side<0?tip-19:w-tip-19));
+  let cx=side<0?inset:w-inset;
+  if(t!==null&&Math.abs(cx-xp)<size*3.8){
+   const outer=xp+side*size*4;
+   if(outer>=size*3.65&&outer<=w-size*3.65)cx=outer;
+  }
+  const y=Math.max(tagY+41,Math.min(base-(compact?55:77),Y(point)-35,compact?Y((cx-left)*2*extent/(right-left)-extent)-16:base));
+  const startX=cx-side*5,startY=y+6;
+  const angle=Math.atan2(tipY-startY,tip-startX)*180/Math.PI;
+  const arrow=line(startX,startY,tip,tipY,color,'stroke-width="1.6"')+
+   `<path d="M0 0 L-9 -4 L-9 4 Z" fill="${color}" transform="translate(${tip} ${tipY}) rotate(${angle})"/>`;
+  return arrow+'<g stroke="#fffefa" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+
+   txt(cx,caption?y-size-4:y,main,color,size,'middle',700)+
+   (caption?txt(cx,y,caption,color,size-0.5,'middle',550):'')+'</g>';
+ }
+ function regionLabel(){
+  const label=conceal?pct(100-alpha):'H₀ reddedilemez';
+  const size=narrow?12:compact?14:18;
+  const color='var(--blue)';
+  const center=w/2;
+  // Fit the decision between the critical lines and inside the density curve.
+  const cy=base-peak*(compact?0.23:0.34);
+  const heightFraction=(base-cy+size)/peak;
+  const radius=Math.sqrt(df*Math.expm1(-2*Math.log(heightFraction)/(df+1)));
+  if(2*radius*(right-left)/(2*extent)<72){
+   return txt(center,base-peak*.38,label,color,compact?11:14,'middle',700).replace('<text ','<text paint-order="stroke" stroke="white" stroke-width="3" ');
+  }
+  const start=X(!purple&&isLeft?-Math.min(radius,crit):-radius);
+  const end=X(!purple&&isRight?Math.min(radius,crit):radius);
+  const split=compact && !conceal && !purple && end-start<9*size;
+  const textWidth=split?6.9:purple?label.length*0.52:conceal?4:8.3;
+  const font=Math.min(size,Math.max(11,(end-start-6)/textWidth));
+  const halfWidth=textWidth*font/2+3;
+  const minX=start+halfWidth,maxX=end-halfWidth;
+  let cx=(start+end)/2;
+  if(minX<maxX){
+   const desired=center+(xp>=center?-1:1)*Math.max(0,halfWidth+5-Math.abs(xp-center));
+   cx=Math.min(maxX,Math.max(minX,desired));
+  }
+  const bg='#c1d7e9';
+  const words=split?txt(cx,cy-font-3,'H₀',color,font,'middle',700)+
+   txt(cx,cy,'reddedilemez',color,font,'middle',700):txt(cx,cy,label,color,font,'middle',700);
+  return `<g paint-order="stroke" stroke="${bg}" stroke-width="4" stroke-linejoin="round">`+
+   words+'</g>';
+ }
+ function annotate(){
+  let notes='';
+  if(isLeft)notes+=tailLabel(-1);
+  if(isRight)notes+=tailLabel(1);
+  if(!purple)notes+=regionLabel();
+  return notes;
+ }
+ if(t===null){plot.innerHTML=out+annotate()+'</svg>';return}
+ const cx=Math.max(left+bw/2,Math.min(right-bw/2,xp));
+ if(Math.abs(t)<=extent){
+  out+=line(xp,tagY+13,xp,base,'var(--t-stat)','stroke-width="2.2"');
+  out+='<circle cx="'+xp+'" cy="'+Y(t)+'" r="3.5" fill="var(--t-stat)"/>';
+ }else{
+  const side=Math.sign(t);
+  out+=line(xp-side*19,tagY+17,xp,tagY+17,'var(--t-stat)','stroke-width="2"')+'<path d="M'+(xp-side*6)+' '+(tagY+12)+' L'+xp+' '+(tagY+17)+' L'+(xp-side*6)+' '+(tagY+22)+'" fill="none" stroke="var(--t-stat)" stroke-width="2"/>';
+ }
+ out+='<rect x="'+(cx-bw/2)+'" y="'+(tagY-10)+'" width="'+bw+'" height="23" rx="5" fill="var(--t-stat)"/>'+txt(cx,tagY+6,tag,'white',12,'middle',650);
+ if(Math.abs(t)>extent)out+=txt(cx,tagY+38,'Eksen dışında','var(--t-stat)',10);
+ plot.innerHTML=out+annotate()+'</svg>';
+}
+const settingsNote='<em>Aşağıdaki açıklama, seçtiğiniz test türüne ve Test Ayarları’ndaki değerlere göre hazırlanmıştır.</em>';
+const frac=(top,bottom)=>'<span class="frac"><span>'+top+'</span><span>'+bottom+'</span></span>';
+function decisionText(key,alpha,value,reject){
+ const reference=value==='0'?'sıfırdan':value+' değerinden';
+ const subject=value==='0'?parameter:`${parameter}’nin ${value} değerinden sapması`;
+ const opening=`${pct(alpha)} anlamlılık düzeyinde ${parameter}’nin ${reference} ${tests[key].phrase} olduğunu göstermek için datadan gelen yeterli kanıt ${reject?'vardır':'yoktur'}.`;
+ const note=reject?'':'<span class="decision-note">H₀’ı reddedememek, H₀’ı kabul etmek anlamına gelmez. Yalnızca H₀’ı reddetmek için yeterli kanıt bulamadığımızı gösterir.</span>';
+ return `${opening} ${subject} bu testte istatistiksel olarak ${reject?'anlamlıdır':'anlamsızdır'}.${note}`;
+}
+function probabilityLabel(p,digits=4){
+ const unit=10**(-digits);
+ if(p<unit)return '< '+fmt(unit,digits);
+ if(p>1-unit/2 && p<1)return '> '+fmt(1-unit,digits);
+ return fmt(p,digits);
+}
+function withRelation(label){
+ return /^[<>]/.test(label)?label:'≈ '+label;
+}
+// When rounding would put the two sides on the same number, show extra digits.
+function comparisonNumbers(a,b,places){
+ while(places<10 && Number(a.toFixed(places))===Number(b.toFixed(places)) && Math.abs(a-b)>1e-12)places++;
+ return [fmt(a,places),fmt(b,places)];
+}
+const tint=(role,value)=>`<span class="${role}Value">${value}</span>`;
+function showMethods(methods,key,t,c,p,prob,reject,{tLabel,cLabel,pLabel}){
+ const both=key==='two',left=key==='left';
+ const lower='−'+cLabel,upper='+'+cLabel;
+ const cutoff=left?lower:cLabel;
+ const expr=both?'|t-ist|':'t-ist',op=left?'&lt;':'&gt;';
+ const lhs=both?'|'+tLabel+'|':tLabel;
+ const tSign=(both?Math.abs(t):t)===(left?-c:c)?'=':reject?op:(left?'&gt;':'&lt;');
+ const pSign=p===prob?'=':reject?'&lt;':'&gt;';
+ const a=Number(prob.toFixed(3));
+ const verdict=reject?'H₀ reddedilir':'H₀ reddedilemez';
+ const limits=both?`<b>Kritik Değerler</b> = ${lower} ve ${upper}`:`<b>Kritik Değer (c)</b> = ${cutoff}`;
+ const rule=`${expr} ${op} c`;
+ const tSub=`${lhs} ${tSign} ${cutoff}`;
+ const pDisplay=/^[<>]/.test(pLabel)?'p '+pLabel:pLabel;
+ const pSub=`${pDisplay} ${pSign} ${a}`;
+ const tRule=`<span class="nowrap">${rule}</span> ise H₀ reddedilir. Aksi durumda H₀ reddedilemez.`+
+  (both?'<br><br>Çift kuyruklu testte aynı kuralı iki kritik değerle de yazabiliriz.<span class="rulePair"><span>t-ist &lt; −c</span> veya <span>t-ist &gt; +c</span></span>':'');
+ const pRule='<span class="nowrap">p-değeri &lt; α</span> ise H₀ reddedilir.<br><span class="nowrap">p-değeri ≥ α</span> ise H₀ reddedilemez.';
+ // Keep the operators neutral and match each quantity to its graph label.
+ const cCaption=both
+  ? `<b>${tint('c','Kritik Değerler')}</b> = ${tint('c','±'+cLabel)}`
+  : `<b>${tint('c','Kritik Değer (c)')}</b> = ${tint('c',cutoff)}`;
+ const alphaCaption=`<b>${tint('alpha','Anlamlılık Düzeyi (α)')}</b> = ${tint('alpha',a)}`;
+ const showT=value=>both?'|'+tint('t',value)+'|':tint('t',value);
+ const showP=/^[<>]/.test(pLabel)
+  ? `${tint('p','p')} ${pLabel[0]==='<'?'&lt;':'&gt;'} ${tint('p',pLabel.slice(1).trim())}`
+  : tint('p',pLabel);
+ const data=[
+  [cCaption,`${showT('t-ist')} ${tSign} ${tint('c','c')}`,
+   `${showT(tLabel)} ${tSign} ${tint('c',cutoff)}`,tRule,`${limits}. Hesaplanan t-ist = ${tLabel}.<br><span class="nowrap">${tSub}</span> olduğu için ${verdict}.`],
+  [alphaCaption,`${tint('p','p-değeri')} ${pSign} ${tint('alpha','α')}`,
+   `${showP} ${pSign} ${tint('alpha',a)}`,pRule,`p-değeri ${withRelation(pLabel)} ve α = ${pct(prob*100)} = ${a}.<br><span class="nowrap">${pSub}</span> olduğu için ${verdict}.`]
+ ];
+ methods.querySelectorAll('.method').forEach((card,i)=>{
+  const [caption,relation,comparison,general,example]=data[i];
+  card.querySelector('small').innerHTML=caption;
+  card.querySelector('.numeric').innerHTML=`<span>${relation}</span> <span class="substitution">→ ${comparison}</span>`;
+  card.querySelector('.verdict').innerHTML=hyp('Sonuç = '+verdict);
+  card.querySelector('.tooltip').innerHTML=hyp(`<strong>Genel Karar Kuralı</strong><div class="generalRule">${general}</div>${settingsNote}${example}`);
+ });
+}
+function intervals(beta,se,target,df){
+ const rows=[90,95,99].map(level=>{
+  const width=critical((100-level)/200,df)*se;
+  return {level,lo:beta-width,hi:beta+width};
+ });
+ const min=rows[2].lo,max=rows[2].hi;
+ const pos=v=>100*(v-min)/(max-min);
+
+ return `<div class="ci-set">${rows.map(r=>`<div class="ci-row"><b>%${r.level}</b>
+   <div><div class="ci-track"><span style="left:${pos(r.lo)}%;right:${100-pos(r.hi)}%"></span>
+    </div>
+    <div class="limits">${comparisonNumbers(r.lo,target,4)[0]}&ensp;≤&ensp;${parameter}&ensp;≤&ensp;${comparisonNumbers(r.hi,target,4)[0]}</div></div></div>`).join('')}
+   <small>Güven düzeyi arttıkça alt ve üst limit arasındaki fark artar. Yani güven aralığı genişler.</small></div>`;
+}
+function confidenceView(el,beta,target,se,c,alpha,reject){
+ const interval=el.querySelector('.interval');
+ interval.hidden=se===0;
+ if(se===0){el.querySelector('.interval-body').innerHTML='';return;}
+ const level=pct(100-alpha);
+ const low=beta-c*se,high=beta+c*se;
+ interval.querySelector('.intervalTitle').textContent=`${level} Güven Aralığı`;
+ const sample=Number.isInteger(alpha)?100:1000;
+ const missed=Math.round(alpha*sample/100);
+ interval.querySelector('.tooltip').innerHTML=`<strong>Güven Aralığı Nasıl Yorumlanır?</strong>
+ Güven düzeyi 1 − α ile gösterilir. Aynı koşullarda farklı örneklemlerden aynı yöntemle oluşturulan güven aralıklarının uzun dönemde ne kadarının gerçek anakütle parametresini kapsayacağını ifade eder.<br><br>
+ ${settingsNote}α = ${pct(alpha)} olduğunda güven düzeyi<br><b>1 − ${Number((alpha/100).toFixed(3))} = ${Number((1-alpha/100).toFixed(3))} = ${level}</b> olur.<br><br>
+ Uzun dönemde her ${sample} aralıktan ortalama ${sample-missed} tanesinin ${parameter} parametresinin gerçek değerini kapsamasını, ${missed} tanesinin ise kapsamamasını bekleriz.`;
+ const [lowLabel]=comparisonNumbers(low,target,4);
+ const [highLabel]=comparisonNumbers(high,target,4);
+ const range=(left,right,style='')=>`
+  <div class="ci-range ${style}"><span>${left}</span><span>≤&ensp;${parameter}&ensp;≤</span><span>${right}</span></div>`;
+ const errorTerm=`${tint('c','c')} × ${standardError}`;
+ // Display enough digits of c to reproduce both printed limits.
+ let digits=4;
+ while(digits<12){
+  const margin=Number(c.toFixed(digits))*se;
+  if(fmt(beta-margin,lowLabel.split('.')[1].length)===lowLabel &&
+     fmt(beta+margin,highLabel.split('.')[1].length)===highLabel)break;
+  digits++;
+ }
+ const numericalMargin=`${tint('c',fmt(c,digits))} × ${precise(se)}`;
+ const formula=`
+  <div class="ci-short"><span>${estimate} ± ${errorTerm}</span></div>
+  ${range(estimate+' − '+errorTerm,estimate+' + '+errorTerm)}
+  ${range(precise(beta)+' − '+numericalMargin,precise(beta)+' + '+numericalMargin,'ci-numbers')}
+  ${range(lowLabel,highLabel,'ci-result')}`;
+ const min=Math.min(low,target),max=Math.max(high,target);
+ const width=Math.min(810,Math.max(240,el.clientWidth-(mode==='single'?44:30)));
+ const narrow=width<420;
+ const margin=Math.min(88,width*.215);
+ const x=value=>margin+(width-2*margin)*(value-min)/(max-min);
+ const from=x(low),to=x(high),marker=x(target);
+ const gap=Math.min(132,width*.45);
+ const midpoint=Math.max(gap,Math.min(width-gap,(from+to)/2));
+ const font=narrow?15:17;
+ function endpoint(label,value,position,labelX){
+  const labelSize=Math.min(font,(gap-6)/(.62*value.length));
+  return `<g fill="#17594e" text-anchor="middle">
+   <text x="${labelX}" y="19" font-size="${font-1}" font-weight="650">${label}</text>
+   <text x="${labelX}" y="43" font-size="${labelSize}" font-weight="700">${value}</text>
+   <path d="M${labelX} 49 L${position} 61" stroke="#387c70" stroke-width="1.6"/>
+   <path d="M${position} 60 V84" stroke="#17594e" stroke-width="4"/>
+  </g>`;
+ }
+ const labelX=Math.min(width-100,Math.max(100,marker));
+ const line=`<div class="ci-line">
+  <svg viewBox="0 0 ${width} 158" role="img" aria-label="${level} Güven Aralığı, alt limit ${lowLabel}, üst limit ${highLabel}, sınanan değer ${targetLabel(target)}">
+   <path d="M8 72 H${width-8}" stroke="#98aaa3" stroke-width="2"/>
+   <path d="M${from} 72 H${to}" stroke="#387c70" stroke-width="9"/>
+   ${endpoint('Alt Limit',lowLabel,from,Math.min(from,midpoint-gap/2))}
+   ${endpoint('Üst Limit',highLabel,to,Math.max(to,midpoint+gap/2))}
+   <path d="M${marker} 59 V91" stroke="#93440a" stroke-width="3" stroke-dasharray="5 2"/>
+   <text x="${marker}" y="109" text-anchor="middle" font-size="${font}" font-weight="700" fill="#884411">${targetLabel(target)}</text>
+   <text x="${labelX}" y="130" text-anchor="middle" font-size="${font-1}" font-weight="600" fill="#884411">Mevcut Durum</text>
+   <text x="${labelX}" y="149" text-anchor="middle" font-size="${font-2}" fill="#884411">(H<tspan dy="3" font-size="86%">0</tspan><tspan dy="-3">’da sınanan değer)</tspan></text>
+  </svg></div>`;
+ const boundary=Math.abs(low-target)<1e-14||Math.abs(high-target)<1e-14;
+ const position=boundary?'sınırında':reject?'dışında':'içinde';
+ const conclusion=reject?'reddedilir':'reddedilemez';
+ const explanation=conceal?'':hyp(`<p>Mevcut durum (H₀’da sınanan değer) güven aralığının ${position} kaldığı için H₀ ${conclusion}.</p>`);
+ el.querySelector('.interval-body').innerHTML=`
+  <div class="ci-formula">${formula}</div>${line}${explanation}
+  <p class="ci-note">${level} güven aralığı ile ${pct(alpha)} anlamlılık düzeyindeki çift kuyruklu t-testi aynı kararı verir.</p>
+  <label class="check ci-switch"><input type="checkbox" class="toggleCI" ${compareCI?'checked':''}> Farklı Güven Aralıklarını Karşılaştır</label>
+  ${compareCI?intervals(beta,se,target,+$('df').value):''}`;
+}
+// Ders örneklerinde ilk tahmin ve standart hata çifti sabit terime aittir.
+const lessons=[
+ {title:'Ücret Modeli',n:526,k:3,dir:'right',a:1,i:1,y:'ln(wage)',x:['educ','exper','tenure'],
+ variables:[['wage','Saatlik Ücret (dolar)'],['educ','Eğitim Süresi (yıl)'],['exper','Tecrübe (yıl)'],['tenure','Kıdem (yıl)']],
+ pairs:[[.284,.104],[.092,.007],[.004,.0017],[.022,.003]]},
+ {title:'Suç Modeli',n:97,k:1,dir:'right',a:5,i:1,y:'ln(crime)',x:['ln(enroll)'],
+ variables:[['crime','Kampüste Bildirilen Suç Sayısı'],['enroll','Üniversiteye Kayıtlı Öğrenci Sayısı']],
+ pairs:[[-6.63,1.03],[1.27,.11]],target:1},
+ {title:'Konut Fiyatı Modeli',openInterval:true,n:19,k:3,dir:'two',a:5,i:1,y:'ln(price)',x:['ln(sqrft)','bdrm','bthrm'],
+ variables:[['price','Konut Fiyatı'],['sqrft','Konut Alanı (ft²)'],['bdrm','Yatak Odası Sayısı'],['bthrm','Banyo Sayısı']],
+ pairs:[[7.46,1.15],[.634,.184],[-.066,.059],[.158,.075]]}
+];
+let lesson=null, pairs=null, normalOn=false, compareCI=false;
+lessons.forEach((l,j)=>$('exampleGroup').append(new Option((j+1)+'. '+l.title,String(j))));
+function setIndex(i){
+ index=i;
+ parameter=coefficient(i);estimate=coefficient(i,true);standardError='se('+estimate+')';
+ for(const [id,symbol] of Object.entries({beta:estimate,se:standardError,target:parameter}))
+  document.querySelector('label[for="'+id+'"] small').innerHTML=symbol;
+ const input=$('beta');
+ if(pairs){
+  input.value=pairs[i][0];$('se').value=pairs[i][1];
+ }
+}
+function startLesson(l){
+ lesson=l;
+ pairs=l?.pairs?.map(pair=>pair.slice())||null;
+ $('lesson').value=l?String(lessons.indexOf(l)):'';
+ $('lessonBar').hidden=!l;
+ $('k').disabled=!!pairs;
+ $('dimension').disabled=!!pairs;
+ $('fixedDimension').hidden=!pairs;
+ $('variables').hidden=!l;
+ $('lessonName').textContent=l?.title||'';
+ $('reset').title=l?l.title+' için başlangıç değerlerine dön':'Serbest Çalışma için başlangıç değerlerine dön';
+ $('variables').innerHTML=l?l.variables.map(([code,name])=>`<div><dt>${code}</dt><dd>${name}</dd></div>`).join(''):'';
+ // The view is independent of the selected example and its default test direction.
+ selected=l?.dir||'two';showP=false;
+ conceal=false;normalOn=false;$('normal').checked=false;compareCI=false;
+ $('k').value=l?.k??defaultK;$('n').value=l?.n??defaultN;
+ $('df').value=Number($('n').value)-Number($('k').value)-1;
+ $('target').value=l?.target||0;$('alpha').value=l?.a||5;
+ setIndex(l?.i??'j');
+ if(!pairs){$('beta').value=.25;$('se').value=.10}
+ $('modelPanel').open=!!pairs;
+ modelMode(!!l,false);
+ build();
+ if(l?.openInterval)document.querySelector('.interval').open=true;
+}
+$('lesson').onchange=()=>startLesson(lessons[parseInt($('lesson').value)]||null);
+$('exitCase').onclick=()=>startLesson(null);
+$('normal').onchange=e=>{normalOn=e.target.checked;update()};
+$('choices').onclick=e=>{
+ const b=e.target.closest('[data-index]');
+ if(!b)return;
+ setIndex(b.dataset.index==='j'?'j':Number(b.dataset.index));update();
+};
+$('dimension').onchange=()=>{$('k').value=$('dimension').value;update()};
+function updateModel({beta,se,target,df,alpha}){
+ const k=+$('k').value, manual=$('model').hidden;
+ const n=manual?df+k+1:$('n').valueAsNumber;
+ if(index>k)setIndex('j');
+ if(pairs)pairs[index]=[beta,se];
+ $('kind').textContent=k===1?'Basit':'Çoklu';
+ document.title=$('kind').textContent+' Doğrusal Regresyonda t-Testi · Dr. Ömer Kara';
+ $('dimension').value=k;
+ const y=pairs?lesson.y:'y';
+ const x=j=>pairs?lesson.x[j-1]:'x<sub>'+j+'</sub>';
+ const ids=Array.from({length:k+1},(_,j)=>j);
+ const mark=(j,s)=>index===j?'<mark>'+s+'</mark>':s;
+ function rhs(hat,numeric=false){
+  return ids.map(j=>{
+   const negative=numeric&&pairs[j][0]<0;
+   const sign=j?(negative?' − ':' + '):(negative?'−':'');
+   const value=numeric?precise(Math.abs(pairs[j][0])):coefficient(j,hat);
+   const display=numeric?`<span class="estimatePair">${mark(j,value)}<span class="seBelow">(${precise(pairs[j][1])})</span></span>`:mark(j,value);
+   return '<span>'+sign+display+(j?' '+x(j):'')+'</span>';
+  }).join(' ');
+ }
+ const row=(name,left,right)=>`<div class="regRow"><b>${name}</b><div class="lhs">${left}</div><div class="equals">=</div><div class="rhs">${right}</div></div>`;
+ const yhat=y==='y'?'ŷ':'<span class="yhat">'+y+'</span>';
+ $('eqs').innerHTML=row('Model',y,rhs(false)+' <span>+ u</span>')+
+  row('Anakütle Regresyon Fonksiyonu (ARF)','E('+y+' | <strong>x</strong>)',rhs(false))+
+  row('Örneklem Regresyon Fonksiyonu (ÖRF)',yhat,rhs(true))+
+  (pairs?row('ÖRF’nin Sayısal Gösterimi',yhat,rhs(true,true)):'');
+ // β₀ denklemlerde kalır. Sınanacak eğim parametreleri 1'den k'ya kadar indekslenir.
+ const slopes=ids.slice(1);
+ const indices=pairs?slopes:['j',...slopes];
+ const key=(lesson?.title||'free')+k;
+ if($('choices').dataset.model!==key){
+  $('choices').dataset.model=key;
+  const general=coefficient('j'),first=coefficient(1),hat=coefficient(1,true),constant=coefficient(0);
+  const intro=pairs?'':`${general}, test edilecek eğim parametresinin genel gösterimidir. Belirli bir değişken seçmeden testi denemek için ${general}’yi kullanabilirsiniz. <i>j</i> bağımsız değişken indeksidir ve 1’den <i>k</i>’ya kadar değer alır. Bu uygulamada <i>k</i> en fazla 3 olabilir.<br><br>`;
+  const mapping=slopes.map(i=>`${coefficient(i)}, <i>${x(i)}</i> değişkenine ait eğim parametresidir.`).join('<br>');
+  const selection=pairs
+   ? 'Bir parametre seçtiğinizde tahmini ve standart hatası Test Ayarları’na aktarılır ve hipotezler güncellenir. Tahminlerin altında parantez içinde standart hatalar yer alır.'
+   : `Bir parametre seçtiğinizde Test Ayarları’ndaki gösterimler ve hipotezler güncellenir. Örneğin ${first} için ${hat}, se(${hat}) ve ${first} gösterilir. Girdiğiniz sayısal değerler korunur.`;
+  const intercept=`Bu uygulamada yalnızca eğim parametreleri seçilebilir. Sabit terim ${constant} da aynı yöntemle sınanabilir. ${pairs?'Serbest Çalışma modunda ':''}${general}’yi seçip sabit terimin tahminini, standart hatasını ve sınanan değeri girerek aynı hesabı yapabilirsiniz.`;
+  $('help-choice').innerHTML=[intro+mapping,selection,intercept].join('<br><br>');
+  $('choices').classList.toggle('free',!pairs);
+  $('choices').innerHTML=indices.map(i=>{
+   const symbol=coefficient(i);
+   if(i==='j')return `<button data-index="j" aria-label="β j, eğim parametresinin genel gösterimi">${symbol}</button>`;
+   const name=pairs?lesson.variables[i][1]:'x'+i+' değişkenine ait eğim parametresi';
+   const content=pairs?`${symbol}<span class="pointValue"></span><small></small>`:symbol;
+   return `<button data-index="${i}" aria-label="β${i}, ${name}">${content}</button>`;
+  }).join('');
+ }
+ for(const [pos,b] of [...$('choices').children].entries()){
+  const i=indices[pos];b.setAttribute('aria-pressed',String(i===index));
+  if(pairs){
+   const point=precise(pairs[i][0]),error=precise(pairs[i][1]);
+   b.querySelector('.pointValue').textContent=point;
+   b.querySelector('small').textContent='('+error+')';
+   b.setAttribute('aria-label',`β${i}, ${lesson.variables[i][1]}, tahmin ${point}, standart hata ${error}`);
+  }
+ }
+ if(lesson){
+  const changed=JSON.stringify(pairs)!==JSON.stringify(lesson.pairs)||alpha!==lesson.a||target!==(lesson.target||0)||n!==lesson.n||k!==lesson.k||selected!==lesson.dir;
+  $('lessonStatus').textContent=changed?'Ayarlar değiştirildi. Başlangıç değerlerine dönmek için Sıfırla’ya basın.':'';
+ }
+}
+
+function modelMode(enabled,refresh=true){
+ const slider=$('df');
+ if(!enabled&&(!Number.isInteger(+$('k').value)||+$('k').value<1||+$('k').value>maxK))$('k').value=defaultK;
+ if(enabled){
+  const k=Number($('k').value);
+  if(!Number.isSafeInteger(k)||k<1||k>maxK)$('k').value=defaultK;
+  $('n').value=Number(slider.value)+Number($('k').value)+1;
+ }
+ $('model').hidden=!enabled;
+ $('dfAxis').hidden=enabled;
+ $('dfAxis').nextElementSibling.hidden=enabled;
+ $('dfValue').disabled=enabled;
+ $('modelToggle').textContent=enabled?'Elle Ayarla':'Modelden Hesapla';
+ $('modelToggle').setAttribute('aria-expanded',String(enabled));
+ if(refresh)update();
+}
+function readModel(){
+ const n=$('n').valueAsNumber,k=$('k').valueAsNumber;
+ const df=n-k-1;
+ const valid=Number.isSafeInteger(n)&&Number.isSafeInteger(k)&&k>=1&&k<=maxK&&df>=1&&df<=maxDf;
+ $('modelResult').classList.toggle('error',!valid);
+ $('modelResult').textContent=valid?`s.d. = ${n} − ${k} − 1 = ${df}`:'Geçersiz n veya k';
+ if(valid)$('df').value=df;
+ else $('dfValue').value='—';
+ return valid;
+}
+function updateStatHelp(el,key,df,alpha,cLabel,tLabel,t,purple,p,pText){
+ const [criticalTip,pTip,areaTip]=el.querySelectorAll('.stats .tooltip');
+ const both=key==='two',left=key==='left',side=left?'sol':'sağ';
+ const a=pct(alpha),half=pct(alpha/2),prob=Number((alpha/100).toFixed(3));
+ const heading=title=>`<strong>${title}</strong>${settingsNote}`;
+ // Wooldridge, Appendix G, Table G.2. Printed entries use three decimals.
+ const row=df<=30||[40,60,90,120].includes(df);
+ const column=(both?[1,2,5,10,20]:[.5,1,2.5,5,10]).includes(alpha);
+ const tailName=both?'Çift kuyruk (2-Tailed)':'Tek kuyruk (1-Tailed)';
+ const printed=prob.toFixed(alpha===.5||alpha===2.5?3:2).slice(1);
+ const lookup=row&&column
+  ? `Derste kullandığımız t tablosunda (Wooldridge, Tablo G.2) ${df} serbestlik derecesine karşılık gelen satırı bulun.<br><br>${tailName} satırında α = ${a} için ${printed} sütununu seçin. Serbestlik derecesi satırıyla bu sütunun kesişimindeki değer <b>${fmt(Number(cLabel),3)}</b> olur.`
+  : `Derste kullandığımız t tablosunda (Wooldridge, Tablo G.2) ${[!row?df+' serbestlik derecesine ait satır':'',!column?tailName+' satırında α = '+a+' sütunu':''].filter(Boolean).join(' ve ')} bulunmuyor. Uygulama ${df} serbestlik derecesi ve α = ${a} için t dağılımından ${cLabel} değerini hesaplar.`;
+ const sign=both
+  ? `t dağılımı sıfır etrafında simetrik olduğundan iki kritik değer vardır. Kritik değerler −${cLabel} ve +${cLabel} olur.`
+  : left?`t dağılımı sıfır etrafında simetriktir. Sol kuyruk için pozitif değerin negatifini alın. Kritik değer c = −${cLabel} olur.`
+  : `Sağ kuyruk için pozitif değeri kullanın. Kritik değer c = +${cLabel} olur.`;
+ criticalTip.innerHTML=heading('Kritik Değeri t Tablosundan Nasıl Bulabilirsiniz?')+lookup+'<br><br>'+sign+'<a class="tableLink" target="_blank" rel="noopener noreferrer" href="https://akademiekonometri.netlify.app/repo/akek/courses/ekonometri-i/Istatistiksel_Tablolar_-_Wooldridge.pdf#page=3">t Tablosunu Aç · G.2 (PDF) ↗</a>';
+ const abs=tLabel.replace('−','');
+ const region=both?'p-değeri, mutlak değeri en az |t-ist| kadar büyük bir t istatistiği gözleme olasılığıdır (gözlenen kadar veya daha ekstrem bir değer). İki kuyruktaki alanlar toplanır.'
+  : `p-değeri, hesaplanan t-ist değerine eşit veya ondan daha ${left?'küçük':'büyük'} bir değer gözleme olasılığıdır (bu testte daha ekstrem değerler ${left?'sol':'sağ'} kuyruktadır).`;
+ const event=both?`P(T ≤ −${abs}) + P(T ≥ ${abs})`:`P(T ${left?'≤':'≥'} ${tLabel})`;
+ const result=withRelation(pText);
+ const calc=both&&p>=.0001?`<br>p ≈ ${fmt(p/2,5)} + ${fmt(p/2,5)}`:'';
+ pTip.innerHTML=hyp(heading('p-değeri Nasıl Hesaplanır?')+(t===null?'Standart hata 0 olduğunda t-ist tanımsızdır ve p-değeri hesaplanamaz.'
+  : `H₀ doğruyken klasik model varsayımları altında T, ${df} serbestlik dereceli t dağılımına uyar. ${region}<br><br>p = ${event}${calc}<br><b>p ${result}</b><br><br>t tablosu yalnızca belirli olasılıklar için kritik değerler verdiğinden p-değeri genellikle tablodan tam olarak okunamaz. Bu uygulamada bilgisayar p-değerini doğrudan t dağılımından hesaplar.<br><br>Serbestlik derecesi yeterince büyük olduğunda t dağılımı standart normal dağılıma yaklaşır. Bu durumda z tablosundan yaklaşık bir p-değeri bulunabilir.`));
+ areaTip.innerHTML=hyp(heading('Kırmızı Alan Neyi İfade Eder?')+
+  `Kırmızı alan, H₀ hipotezinin reddedildiği bölgeyi (Ret Bölgesi) gösterir. Bu bölgenin toplam alanı anlamlılık düzeyine (α) eşittir. H₀ doğruyken H₀’ı reddetme olasılığı ${a} olur.<br><br>`+
+  (both?`Çift kuyruklu testte α iki kuyruğa eşit olarak dağıtılır. Sol kuyrukta ${half}, sağ kuyrukta ${half} alan bulunur.`
+  :`Tek kuyruklu testte α’nın tamamı alternatif hipotezin gösterdiği kuyrukta yer alır. Bu testte ret bölgesi ${side} kuyruktadır ve alanı ${a} olur.`)
+  +(purple?'<br><br>Grafik şu anda p-değerini gösteriyor. Ret bölgesini görmek için Kritik Değer’i seçin.':''));
+}
+function update(){
+ const valid=$('model').hidden||readModel();
+
+ $('modelPanel').hidden=!valid;
+ $('invalid').hidden=valid;
+ $('graphs').hidden=!valid;
+ $('hypotheses').parentElement.hidden=!valid;
+ if(!valid){
+  $('invalid').textContent=`Gözlem sayısı (n) ve bağımsız değişken sayısı (k) pozitif tam sayı olmalıdır. k en fazla 3 olabilir. Serbestlik derecesi 1 ≤ n − k − 1 ≤ ${maxDf} koşulunu sağlamalıdır.`;
+  return;
+ }
+ const values={};
+ for(const cfg of settings){
+  const input=$(cfg.id),value=Number(input.value);values[cfg.id]=value;
+  if(cfg.id==='df')$('dfAxis').style.setProperty('--df-pos',dfPosition(value)+'%');
+  else input.style.setProperty('--fill',(100*(value-Number(input.min))/(Number(input.max)-Number(input.min)))+'%');
+  const field=$(cfg.id+'Value');
+  if(document.activeElement!==field)field.value=display(cfg,value).replace('%','');
+  if(cfg.id==='alpha')fitPercent(field);
+  input.setAttribute('aria-valuetext',display(cfg,value));
+ }
+ const {beta,se,target,df,alpha}=values;
+ updateModel(values);
+ const prob=alpha/100;
+ const t=se===0?null:(Math.round(beta*10000)-Math.round(target*10000))/Math.round(se*10000);
+ document.querySelectorAll('[data-alpha]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.alpha===alpha)));
+ const value=targetLabel(target);
+ const numerator=precise(beta)+' − '+(target<0?'('+value+')':value);
+ const one=critical(prob,df),two=critical(prob/2,df);
+ // Use the same precision in the formula, graph and decision when near a cutoff.
+ let tLabel='tanımsız';
+ if(t!==null){
+  const nearest=Math.abs(Math.abs(t)-one)<Math.abs(Math.abs(t)-two)?one:two;
+  const digits=t!==0&&Math.abs(t)<.001?6:Number(t.toFixed(2))===t?2:3;
+  const [magnitude]=comparisonNumbers(Math.abs(t),nearest,digits);
+  tLabel=(t<0?'−':'')+magnitude;
+ }
+ $('formula').innerHTML='<span class="tValue">t-ist</span> = '+frac(estimate+' − '+parameter,standardError)+' = '+frac(numerator,precise(se))+
+  ' = <span class="resultt">'+tLabel+'</span>';
+ const purple=showP && t!==null;
+ const relevant=mode==='compare'||selected==='two'?two:one;
+ const extent=normalOn?3.5:Math.max(3.5,Math.min(purple?10:18,purple?Math.abs(t)*1.22:1.32*relevant));
+ $('layout').classList.toggle('p-view',purple);
+ $('criticalArea').setAttribute('aria-pressed',String(!purple));
+ $('pArea').setAttribute('aria-pressed',String(purple));
+ $('pArea').disabled=t===null;
+ $('reveal').setAttribute('aria-pressed',String(conceal));
+ $('reveal').textContent=conceal?'Kararı Göster':'Kararı Gizle';
+ for(const panel of panels){
+  const {key,el,pair}=panel;
+  const test=tests[key],c=key==='two'?two:one;
+  pair.querySelector('.null').innerHTML=hyp('H₀: ')+parameter+' = '+value;
+  pair.querySelector('.alt').innerHTML=hyp('H₁: ')+parameter+' '+test.alt+' '+value;
+  const stats=el.querySelectorAll('.stat > b');
+  const [cLabel]=comparisonNumbers(c,Math.abs(t),3);
+  const labels={tLabel,cLabel,pLabel:'—'};
+  stats[0].innerHTML=(key==='two'?'<span class="plusMinus">±</span>':key==='left'?'−':'')+cLabel;
+  el.querySelector('.normalKey').hidden=!normalOn;
+  stats[2].textContent=key==='two'?pct(alpha/2)+' + '+pct(alpha/2):pct(alpha);
+  el.querySelector('.observed').hidden=t===null;
+  el.querySelector('.cutoff').hidden=purple;
+  el.querySelector('.shading span').innerHTML=purple?'p-değeri':'Ret Bölgesi ('+alphaSymbol+')';
+  el.querySelector('.stat:last-child small').innerHTML=(purple?'Anlamlılık':'Kırmızı Alan')+' ('+alphaSymbol+')';
+  const box=el.querySelector('.decision');
+  const methods=el.querySelector('.methods');
+  methods.hidden=conceal||t===null;
+  box.hidden=conceal&&t!==null;
+  el.querySelector('.challenge').hidden=!box.hidden;
+  box.classList.toggle('undefined',t===null);
+  const readout=el.querySelector('.normalRead');
+  readout.hidden=!normalOn;
+  if(normalOn){
+   const z=normalCritical(prob/(key==='two'?2:1));
+   const sign=key==='two'?'±':key==='left'?'−':'';
+   readout.querySelector('.tCritical').textContent=`t dağılımına göre kritik değer = ${sign}${cLabel}${c>extent?' (grafik dışında)':''}`;
+   readout.querySelector('.zCritical').textContent=`Standart normal dağılıma göre kritik değer = ${sign}${fmt(z,3)}`;
+   readout.querySelector('.tooltip').innerHTML=hyp(`<strong>Kritik Değerler Neden Farklı Olabilir?</strong>Klasik regresyon modelinde hatalar normal dağıldığında ve hata varyansı tahmin edildiğinde H₀ altında t-ist, t dağılımına uyar.<br><br>Serbestlik derecesi arttıkça t dağılımı standart normal dağılıma yaklaşır. Örneğin serbestlik derecesi 120’yi geçtiğinde %1, %5 ve %10 anlamlılık düzeylerinde z tablosu genellikle yakın kritik değerler verir.<br><br>${t===null?'Standart hata 0 olduğu için şu anda test kararı verilemiyor.':`${conceal?'Bu testin kararı':'Ekranda gördüğünüz test kararı'}, şu anda seçili olan <b>${df} serbestlik dereceli t dağılımı</b> kullanılarak verildi.`}`);
+  }
+  let p=null,reject=false;
+  if(t===null){
+   box.classList.remove('reject');
+   stats[1].textContent='—';
+   box.querySelector('.decisionline').textContent='Test hesaplanamıyor';
+   box.querySelector('p').textContent='Standart hata 0 olduğunda t-ist tanımsızdır. Test için pozitif bir standart hata seçin.';
+
+  }else{
+   const tail=positiveTail(Math.abs(t),df);
+   const inDirection=key==='left'?t<=0:t>=0;
+   p=key==='two'?2*tail:(inDirection?tail:1-tail);
+   // The course uses an open rejection region. A value exactly on the boundary stays in the interval.
+   const observed=key==='two'?Math.abs(t):key==='left'?-t:t;
+   reject=observed>c;
+   if(observed===c)p=prob;
+   const pText=p.toFixed(4)===prob.toFixed(4)?comparisonNumbers(p,prob,4)[0]:probabilityLabel(p);
+   methods.classList.toggle('reject',reject);
+   labels.pLabel=pText;
+   showMethods(methods,key,t,c,p,prob,reject,labels);
+   stats[1].textContent=pText;
+   box.classList.toggle('reject',reject);
+   box.querySelector('.decisionline').innerHTML=hyp(reject?'H₀ reddedilir':'H₀ reddedilemez');
+   box.querySelector('p').innerHTML=hyp(decisionText(key,alpha,value,reject));
+  }
+  updateStatHelp(el,key,df,alpha,cLabel,tLabel,t,purple,p,labels.pLabel);
+  const sum=el.querySelector('.tailSum');
+  sum.hidden=!(purple&&key==='two');
+  if(!sum.hidden){
+   const part=probabilityLabel(p/2,5);
+   sum.innerHTML=`<span>Sol kuyruk <b>${part}</b></span><b>+</b><span>Sağ kuyruk <b>${part}</b></span><span class="sumTotal">p-değeri ${withRelation(labels.pLabel)}</span>`;
+  }
+  chart(key,el.querySelector('.plot'),df,t,c,extent,p,alpha,labels);
+  if(key==='two')confidenceView(el,beta,target,se,c,alpha,reject);
+ }
+}
+$('graphs').addEventListener('change',ev=>{
+ if(ev.target.matches('.toggleCI')){
+  compareCI=ev.target.checked;update();document.querySelector('.toggleCI').focus({preventScroll:true});
+ }
+});
+$('params').addEventListener('click',e=>{const b=e.target.closest('[data-alpha]');if(b){$('alpha').value=b.dataset.alpha;update()}});
+for(const id of ['single','compare'])$(id).addEventListener('click',()=>{if(mode!==id){mode=id;build()}});
+$('criticalArea').addEventListener('click',()=>{showP=false;update()});
+$('pArea').addEventListener('click',()=>{showP=true;update()});
+$('reveal').addEventListener('click',()=>{conceal=!conceal;update()});
+$('modelToggle').addEventListener('click',()=>modelMode($('model').hidden));
+$('model').addEventListener('input',update);
+$('reset').onclick=()=>startLesson(lesson);
+let resizeFrame;
+window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(update)});
+build();
+</script>
+</body>
+</html>

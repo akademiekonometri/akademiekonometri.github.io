@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="32">
+<meta name="version" content="33">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f5ef">
 <title>Çoklu Doğrusal Regresyonda t-Testi · Dr. Ömer Kara</title>
@@ -83,6 +83,11 @@ button:hover,select:hover{border-color:#73918a}
 .tooltip .tipEquation:last-child,#help-df>.tipEquation{margin-bottom:0}
 #help-df .dfModeHelp,.tooltip .lessonNote{display:block;margin-top:var(--control-size)}
 .tooltip .tipEquation .mathLine{display:block;text-wrap:balance}
+.tooltip .criticalFormulaPair{
+ display:grid;grid-template-columns:fit-content(45%) max-content max-content;justify-content:center;
+ align-items:center;gap:5px 8px;text-align:left
+}
+.tooltip .criticalFormulaLabel{font:400 var(--control-size)/1.3 var(--sans)}
 .tooltip .tipEquation .probTerm{display:inline-block;white-space:nowrap}
 #help-tstat .statWork .coef{font-size:1em}
 #help-tstat .statWork .frac{font-size:1em}
@@ -365,8 +370,9 @@ mark{background:#cbe7d8;color:#074b3a;border-radius:5px;padding:2px 3px;font-wei
 }
 .choiceHeading{display:flex;align-items:center;justify-content:center;gap:var(--info-gap)}
 .choiceTitle{text-align:center;text-wrap:balance}
-#choices{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;margin:10px auto;max-width:780px}
-#choices button{flex:0 1 clamp(48px,20cqi,68px);padding:6px 8px;min-height:40px;min-width:0}
+#choices{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;margin:8px auto 10px;max-width:780px}
+#choices button{flex:0 1 clamp(48px,20cqi,56px);padding:4px;min-height:36px;min-width:0}
+@media(max-width:740px){#choices button{min-height:39px}}
 #choices button[data-index="j"]{margin-right:clamp(6px,2.5cqi,12px)}
 #choices [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
 #dfValue{width:4.6ch}
@@ -658,7 +664,7 @@ mark{background:#cbe7d8;color:#074b3a;border-radius:5px;padding:2px 3px;font-wei
 .distribution .law{color:var(--ink);line-height:1.35;white-space:nowrap}
 .distribution .law sub{line-height:0;vertical-align:-.28em;margin-left:1px}
 .distribution .hypSymbol{color:var(--ink);font-weight:600}
-.distribution .condition{white-space:nowrap}
+.distribution .condition{font-size:16px;white-space:nowrap}
 .compare .distribution{display:none}
 .singleTools{container-type:inline-size}
 .singleTools .distribution{order:3;width:100%}
@@ -749,7 +755,9 @@ button,select,.number input{font-variant-numeric:tabular-nums}
 .detailtext,.normalRead,.method small,.method .verdict,.distribution{font-size:var(--control-size);line-height:1.4}
 .tooltip{font:400 var(--control-size)/1.5 var(--sans)}
 .tooltip strong{font-weight:700}
-.hypothesis small,.hypothesis>b{font:600 var(--caption-size)/1.3 var(--sans)}
+.hypothesis small{font:600 14px/1.3 var(--sans)}
+@media(max-width:400px){.hypothesis small{font-size:13px}}
+.hypothesis>b{font:600 var(--caption-size)/1.3 var(--sans)}
 .versus{font:italic 600 var(--reading-size)/1.4 var(--sans)}
 /* Sayısal gösterim ve formüller */
 .math,.coef,.regRow>div,.hypothesis>span,.formula .equation,.distribution .law,.derived output,
@@ -2245,14 +2253,14 @@ function criticalExample(key,df,alpha,cLabel){
  const exact=df<=30||tableRows.includes(df);
  const above=df>120;
  const read=column&&exact;
- const header=`Derste kullandığımız <i>t</i> tablosunda (Wooldridge, Tablo G.2) önce <b>${tailName}</b> satırını bulun.`;
+ const header='Derste kullandığımız <i>t</i> tablosunu (Wooldridge, Tablo G.2) açın.';
  const result=`<span class="nowrap"><i>c</i> = ${cLabel}</span>`;
  const paragraphs=[];
  if(!column){
-  paragraphs.push(`${header} Bu satırda <span class="nowrap">α = ${a}</span> için bir sütun bulunmamaktadır.`);
+  paragraphs.push(`${header} <b>${tailName}</b> satırında <span class="nowrap">α = ${a}</span> için bir sütun bulunmamaktadır.`);
  }else{
   const printed=(alpha/100).toFixed(alpha===.5||alpha===2.5?3:2).slice(1);
-  const start=`${header} Bu satırda <span class="nowrap">α = ${a}</span> için <b>${printed}</b> sütununu seçin. Ardından ${df} serbestlik derecesine karşılık gelen satırı`;
+  const start=`${header} Önce <b>${tailName}</b> satırında <span class="nowrap">α = ${a}</span> için <b>${printed}</b> sütununu seçin. Ardından <b>Degrees of Freedom</b> başlığı altında ${df} serbestlik derecesine karşılık gelen satırı`;
   if(read){
    const printedC=fmt(Number(cLabel),3);
    paragraphs.push(`${start} bulun. Bu satır ile seçtiğiniz sütunun kesişiminde <b>${printedC}</b> değerini bulursunuz.`,
@@ -2262,9 +2270,8 @@ function criticalExample(key,df,alpha,cLabel){
    const line=(degree,value)=>`<span class="mathLine">s.d. = ${degree} &ensp;→&ensp; <i>c</i> = ${value}</span>`;
    if(above){
     paragraphs.push(
-     `Bu durumda, serbestlik derecesi 120’den büyük olduğu için kritik değeri yaklaşık olarak belirlemek amacıyla <i>t</i> tablosundaki sonsuz (∞) satırını kullanabiliriz. Bu satır ile seçtiğimiz sütunun kesişiminde aşağıdaki kritik değeri buluruz.<span class="tipEquation">${line('∞',column.z)}</span>`+
-     'Sonsuz (∞) satırındaki kritik değerler standart normal dağılıma (<i>z</i> dağılımına) aittir. Serbestlik derecesi arttıkça <i>t</i> dağılımı standart normal dağılıma yakınsar. Bu nedenle aynı kritik değeri <i>z</i> tablosundan da bulabiliriz.',
-     `Dolayısıyla ${df} serbestlik derecesine karşılık gelen kritik değer ${column.z}’${column.suffix} çok yakın olmalıdır.`);
+     `Bu durumda, serbestlik derecesi 120’den büyük olduğu için kritik değeri yaklaşık olarak belirlemek amacıyla <i>t</i> tablosundaki <b>sonsuz (∞) satırını</b> kullanabiliriz. Bu satır ile seçtiğimiz sütunun kesişiminde aşağıdaki kritik değeri buluruz.<span class="tipEquation">${line('∞',column.z)}</span>`,
+     `Serbestlik derecesi arttıkça kritik değer, seçtiğimiz sütunun sonsuz (∞) satırındaki değere yakınsar. Dolayısıyla serbestlik derecesi ${df} olduğunda kritik değer ${column.z}’${column.suffix} çok yakın olmalıdır.`);
    }else{
     const i=tableRows.findIndex(n=>n>df);
     const lower=tableRows[i-1],upper=tableRows[i];
@@ -2283,6 +2290,7 @@ function criticalExample(key,df,alpha,cLabel){
   : key==='left'
    ? symmetry+`sol kuyruklu testte bu değerin negatifini alırız. Dolayısıyla kritik değer ${boundary('left')} olur.`
    : `Sağ kuyruklu testte ${read?'tablodan bulduğumuz':'hesaplanan'} bu değeri doğrudan kullanırız. Dolayısıyla kritik değer ${boundary('right')} olur.`);
+ if(above&&column)paragraphs.push(`Sonsuz (∞) satırındaki kritik değerler standart normal dağılıma (<i>z</i> dağılımına) aittir. Serbestlik derecesi arttıkça <i>t</i> dağılımı standart normal dağılıma yakınsar. Bu nedenle ∞ satırındaki <b>${column.z}</b> değerini <i>z</i> tablosundan da bulabiliriz.`);
  if(above)paragraphs.push('<em>İki dağılıma ait kritik değerleri karşılaştırmak için Test Ayarları’ndaki <b>Standart Normal Dağılımı Göster</b> seçeneğini etkinleştirebilirsiniz.</em>');
  return paragraphs.join('<br><br>');
 }
@@ -2295,9 +2303,12 @@ function updateStatHelp(el,key,df,alpha,t,purple,p,{cLabel,tLabel,pLabel:pText,t
  const distributionNote=`H₀ doğruyken <i>t</i> istatistiği, ${df} serbestlik dereceli <i>t</i> dağılımına uyar.`;
  explain(criticalTip,'Kritik Değeri <i>t</i> Tablosundan Nasıl Bulabilirsiniz?',
   'Anlamlılık düzeyi (α), ret bölgesinin toplam alanını belirler. <i>t</i> dağılımında ret bölgesinin sınırını belirleyen değere <b>kritik değer</b> denir.<br><br>'+
-  'Tek kuyruklu testte, ilgili kuyrukta α kadar alan bırakan bir kritik değer vardır. '+
+  'Tek kuyruklu testte, ilgili kuyrukta α kadar alan bırakan tek bir kritik değer vardır. '+
   'Çift kuyruklu testte ise her bir kuyrukta α/2 kadar alan bırakan iki kritik değer vardır.<br><br>'+
-  '<i>t</i> tablosunda yalnızca sağ kuyruktaki kritik değer verilir ve bu değer <i>c</i> ile gösterilir. <i>t</i> dağılımı sıfır etrafında simetrik olduğundan, sol kuyruktaki kritik değer −<i>c</i> olur.',
+  '<i>t</i> tablosunda yalnızca sağ kuyruktaki kritik değer verilir ve bu değer <i>c</i> ile gösterilir. <i>t</i> dağılımı sıfır etrafında simetrik olduğundan, sol kuyruktaki kritik değer −<i>c</i> olur.'+
+  '<span class="tipEquation criticalFormulaPair">'+
+  '<span class="criticalFormulaLabel">Tek kuyruklu test</span><span aria-hidden="true">→</span><span class="nowrap"><i>c</i> = <i>t</i><sub>α, <i>n</i> − <i>k</i> − 1</sub></span>'+
+  '<span class="criticalFormulaLabel">Çift kuyruklu test</span><span aria-hidden="true">→</span><span class="nowrap"><i>c</i> = <i>t</i><sub>α/2, <i>n</i> − <i>k</i> − 1</sub></span></span>',
   criticalExample(key,df,alpha,cLabel)+'<a class="tableLink" target="_blank" rel="noopener noreferrer" href="https://akademiekonometri.netlify.app/repo/akek/courses/ekonometri-i/Istatistiksel_Tablolar_-_Wooldridge.pdf#page=3"><i>t</i> Tablosunu Aç · Wooldridge, Tablo G.2 ↗</a>');
  const abs=tLabel.replace('−','');
  const region=both

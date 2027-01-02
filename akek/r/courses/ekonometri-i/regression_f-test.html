@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="tr">
-<!-- Regresyonda F-testi · Versiyon 5 · Ortak arayüz: t-testi v31 -->
+<!-- Regresyonda F-testi · Versiyon 13 -->
 <head>
 <meta charset="utf-8">
-<meta name="version" content="5">
+<meta name="version" content="13">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f5ef">
 <title>Çoklu Doğrusal Regresyonda F-Testi · Dr. Ömer Kara</title>
@@ -199,7 +199,8 @@ mark{background:#cbe7d8;color:#074b3a;border-radius:5px;padding:2px 3px;font-wei
 .choiceHeading{display:flex;align-items:center;justify-content:center;gap:7px}
 .choiceTitle{text-align:center;text-wrap:balance}
 #choices{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;margin:10px auto;max-width:780px}
-#choices button{flex:0 1 clamp(48px,20cqi,68px);padding:6px 8px;min-height:40px;min-width:0}
+#choices button{flex:0 1 clamp(48px,20cqi,56px);padding:4px;min-height:36px;min-width:0}
+@media(max-width:740px){#choices button{min-height:39px}}
 #choices [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
 .method small b,.compare .method small b{font:inherit;font-weight:700;color:#284640}
 .generalRule{margin-bottom:13px}
@@ -365,7 +366,7 @@ mark{background:#cbe7d8;color:#074b3a;border-radius:5px;padding:2px 3px;font-wei
 .distribution .law{color:var(--ink);line-height:1.35;white-space:nowrap}
 .distribution .law sub{line-height:0;vertical-align:-.28em;margin-left:1px}
 .distribution .hypSymbol{color:var(--ink);font-weight:600}
-.distribution .condition{white-space:nowrap}
+.distribution .condition{font-size:16px;white-space:nowrap}
 .singleTools{container-type:inline-size}
 .singleTools .distribution{order:3;width:100%}
 @container(min-width:765px){
@@ -448,7 +449,8 @@ button,select,.number input{font-variant-numeric:tabular-nums}
 .detailtext,.normalRead,.method small,.method .verdict,.distribution{font-size:var(--control-size);line-height:1.4}
 .tooltip{font:400 var(--control-size)/1.5 var(--sans)}
 .tooltip strong{font-weight:700}
-.hypothesis small,.hypothesis>b{font:600 var(--caption-size)/1.3 var(--sans)}
+.hypothesis small{font:600 14px/1.3 var(--sans)}
+.hypothesis>b{font:600 var(--caption-size)/1.3 var(--sans)}
 .versus{font:italic 600 var(--reading-size)/1.4 var(--sans)}
 /* Sayısal gösterim ve formüller */
 .math,.coef,.regRow>div,.hypothesis>span,.formula .equation,.distribution .law,.derived output,
@@ -542,12 +544,6 @@ button,select,.number input{font-variant-numeric:tabular-nums}
 .phone .range::-webkit-slider-thumb{margin-top:-6px}
 .phone .range::-moz-range-track{height:5px;border-radius:9px;background:var(--rail)}
 .phone .df-axis{height:40px;margin:0}
-#sstRow{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:10px 0}
-#sst{width:85px;color:var(--green);font:600 16px var(--sans);border:1px solid var(--border);border-radius:6px;padding:6px 5px;text-align:right;background:var(--card)}
-#ts table{font-size:14px;width:100%;border-collapse:collapse;margin-bottom:10px}
-#ts th,#ts td{padding:7px 4px;border-bottom:1px solid var(--border);text-align:center}
-#ts th:first-child,#ts td:first-child{text-align:left}
-#ts a{color:var(--green)}
 
 /* F-testine özgü model, kısıtlar ve hesap satırları */
 [data-tip]{display:inline-flex;flex:none;vertical-align:middle}
@@ -564,10 +560,11 @@ button:disabled{cursor:default}
 .controls .df-modes button{flex:1 1 auto}
 #dfTitle{font:600 var(--control-size)/1.4 var(--sans)}
 #dfs{display:grid;justify-items:center;gap:1px}
-#manualDf{display:grid;grid-template-columns:max-content max-content;align-items:baseline;justify-content:center;gap:1px .35em;margin-top:5px;font:400 clamp(16px,6cqi,18px)/1.45 var(--math-face)}
+#manualDf{display:grid;grid-template-columns:max-content;justify-content:center;gap:1px;margin-top:5px;font:400 clamp(16px,6cqi,18px)/1.45 var(--math-face)}
+.manualDfRow{display:flex;align-items:baseline;gap:.25em}
 #manualDf b,#manualDf .number{font:inherit;font-weight:700;color:var(--green);text-align:center}
-#manualDf .number{margin:0;justify-content:center}
-#manualDf #vValue{text-align:center;font-variant-numeric:tabular-nums}
+#params #manualDf .number{margin:0;justify-content:center}
+#manualDf #vValue{text-align:left;font-variant-numeric:tabular-nums}
 #tip .residualSymbol{font:italic var(--inline-math)/1 var(--math-face);white-space:nowrap}
 #tip .residualSymbol.yhat:before{bottom:.82em;height:.21em}
 #nExpression{justify-content:center}
@@ -594,6 +591,8 @@ button:disabled{cursor:default}
 #problem{padding:15px;color:#854a11;background:#fff7ea;border:1px solid #e9c49a;border-radius:12px}
 #maskNote,#plotNote,.foot{font-size:var(--caption-size);color:var(--muted);text-align:center;line-height:1.4}
 #maskNote{margin-bottom:6px}
+#restrictedZeroNote{margin:6px 0 0;color:var(--muted);font-size:var(--caption-size);line-height:1.4}
+.phone #restrictedZeroNote{grid-column:1/-1;margin:0 0 4px}
 #plotNote{margin:0 12px 8px}
 .more a{color:var(--green)}
 .ratio{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:1fr 1fr;align-items:center;vertical-align:middle;line-height:1;font:italic 1em/1 var(--math-face)}
@@ -604,12 +603,13 @@ button:disabled{cursor:default}
 .estimatePair .seBelow{font-size:.82em}
 .regRow .rhs{overflow-wrap:anywhere}
 .regRow mark{white-space:nowrap}
-.restriction{border-top:1px solid var(--border);padding:9px 12px 10px;text-align:center;container-type:inline-size}
-#modelPanel[open]:has(#lessonData:not([hidden])) .modelBody{padding-bottom:0}
-#modelPanel[open]:has(#lessonData:not([hidden])) + .restriction{border-top:0;padding-top:0}
+.restriction{padding:4px 12px 10px;text-align:center;container-type:inline-size}
+#modelPanel .modelBody{padding-bottom:0}
+#modelPanel .eqs{margin-bottom:10px}
+#modelPanel #variables{border-bottom:0;padding-bottom:0;margin-bottom:10px}
 .picker{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0 1px}
-#choices{margin:0;gap:6px;width:auto}
-#choices button{width:56px;min-height:36px;padding:4px}
+#choices{margin:0;width:auto}
+#choices button{flex:0 1 auto;width:56px}
 #q{font:var(--equation-size)/1.2 var(--math-face);padding-left:13px;border-left:1px solid var(--border)}
 #q b{color:var(--green)}
 #maskNote:not([hidden]){margin:7px auto 0}
@@ -619,7 +619,7 @@ button:disabled{cursor:default}
 .hypothesis .versus{flex:none}
 .hypothesis>span{white-space:normal;min-width:0;grid-template-columns:minmax(0,1fr);justify-items:center}
 #h1{font-family:var(--math-face)}
-#h1 .hypText{font:400 var(--reading-size)/1.3 var(--sans)}
+#h1 .hypText{font:400 17px/1.3 var(--sans)}
 .hypothesis .hypSymbol{white-space:nowrap}
 #h0,#h1{text-wrap:balance}
 #h0 .coef{display:inline-block}
@@ -647,17 +647,23 @@ button:disabled{cursor:default}
 .more details[open]{padding-bottom:15px}
 .more summary{font:700 var(--section-size)/1.4 var(--sans)}
 .more p{margin:7px 0}
-#sstRow{font-weight:600}
-#sst{width:13ch;max-width:100%;margin-left:auto}
-.twoCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,312px),1fr));gap:10px;margin-block:12px;text-align:center}
-.twoCols>div{background:#edf2e9;border-radius:9px;padding:10px;color:var(--green);min-width:0}
-.twoCols .equation{font-size:var(--equation-size);margin-top:6px}
-.twoCols .equation:not(.fValue){color:var(--ink)}
-#both,#ts{container-type:inline-size}
-#ts th{color:var(--green)}
-#ts th,#ts td{overflow-wrap:anywhere}
-#ts table{table-layout:fixed}
-#ts th:first-child{width:28%}
+#fDerivation{container-type:inline-size}
+#fDerivation .equation{font-size:clamp(17px,5cqi,20px);margin-block:10px}
+#fDerivation .derivationLine{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px .6em}
+#fDerivation .derivationLine>span{white-space:nowrap}
+#fDerivation .identityPair{column-gap:1.2em}
+#fDerivation .fractionGroup{display:inline-flex;align-items:center;gap:.12em;vertical-align:middle}
+#fDerivation .fractionGroup .paren{font-size:2.1em;line-height:1}
+#fDerivation .derivationChain{
+ display:grid;grid-template-columns:repeat(5,max-content);justify-content:center;justify-items:start;align-items:center;gap:6px .4em
+}
+#fDerivation .derivationStart{grid-column:1;white-space:nowrap}
+#fDerivation .substituteEqual{grid-column:4}
+@container(max-width:328px){
+ #fDerivation .identityPair{flex-direction:column;row-gap:6px}
+ #fDerivation .derivationChain{grid-template-columns:repeat(3,max-content)}
+ #fDerivation .substituteEqual{grid-column:2}
+}
 @container(max-width:850px){
  .formula{flex-direction:column;gap:7px;padding:10px}
  #equation{font-size:21px;max-width:100%}
@@ -670,18 +676,16 @@ button:disabled{cursor:default}
  .formula .field-title{justify-content:center}
 }
 @container(max-width:400px){
- #choices button{width:clamp(34px,12cqi,46px);padding:5px 1px;min-height:39px}
+ #choices button{width:clamp(34px,12cqi,46px);padding-inline:3px}
  #choices{gap:4px}
  .picker{gap:6px}
  #q{padding-left:6px;font-size:17px}
  #h0,#h1{font-size:17px}
- #h1 .hypText{font-size:14px}
- .hypothesis small{font-size:12px}
+ .hypothesis small{font-size:13px}
  .hypothesis{gap:8px}
  .hypothesis:has(#h1 .coef){gap:20px}
  .regRow:has(.estimatePair){grid-template-columns:max-content max-content minmax(0,1fr)}
  #equation{font-size:18px}
- #ts td,#ts th{font-size:13px}
 }
 @media(max-width:1190px){
  .intro .modes{width:100%}
@@ -738,6 +742,7 @@ button:disabled{cursor:default}
 .rSquared sup{vertical-align:.45em;line-height:0}
 .tooltip .ratio,.tooltip .rSquared,.tooltip .modelVar{font:400 var(--inline-math)/1 var(--math-face)}
 .tooltip .ratio{font-style:italic}
+.tooltip b>.ratio{font-weight:inherit}
 .tooltip .modelVar sub{font-size:.73em}
 .tooltip .ratio sup,.tooltip .rSquared sup{font-size:.75em}
 .tooltip .modelMath{display:block;margin-top:6px}
@@ -764,7 +769,6 @@ button:disabled{cursor:default}
  .eqs .regRow .rhs:has(.estimatePair){line-height:1.8}
  .eqs .estimatePair{font-size:15px}
  .graph .statHead{align-items:center}
- .twoCols .equation .frac{font-size:clamp(13px,5.5cqi,17px)}
  .regRow .rhs mark{white-space:nowrap}
 }
 @container(max-width:300px){
@@ -772,7 +776,7 @@ button:disabled{cursor:default}
  .eqs .regRow:has(.estimatePair) .lhs{text-align:left}
  #equation .frac{font-size:14px}
 }
-#both .equation,.eqChunk{max-width:100%;overflow-x:auto;overflow-y:hidden}
+#fDerivation .equation,.eqChunk{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .eqChunk{padding-block:1px}
 #params .param:is(#uField,#rField) .field-title{flex-shrink:0}
 @media(max-width:740px){
@@ -784,8 +788,14 @@ button:disabled{cursor:default}
  .intro .modes button{align-self:stretch}
 }
 @media(min-width:741px){
+ #layout{grid-template-columns:minmax(254px,313px) minmax(0,1fr)}
  #params .valuehead{column-gap:3px}
  #params .number input{padding-inline:0}
+ #params :is(#uField,#rField) .number{display:grid;grid-template-columns:minmax(4ch,max-content)}
+ #params :is(#uField,#rField) .number::after{
+  content:attr(data-value);grid-area:1/1;visibility:hidden;white-space:pre;padding-inline:2px
+ }
+ #params :is(#uField,#rField) .number input{grid-area:1/1;width:0;min-width:100%}
 }
 
 
@@ -797,7 +807,6 @@ button:disabled{cursor:default}
 #modelPanel .rhs{column-gap:2px}
 #modelPanel .rhs>span{white-space:nowrap}
 #modelPanel .rhs:has(.estimatePair){text-wrap:balance}
-#both .equation.fValue{font-weight:700}
 @container(max-width:500px){
  #variables>div{grid-template-columns:84px minmax(0,1fr)}
 }
@@ -833,7 +842,6 @@ button:disabled{cursor:default}
 #modelPanel .regRow:has(.estimatePair) .equals{padding-inline:1px}
 #modelPanel .regRow .estimatePair{vertical-align:baseline}
 #modelPanel .regRow .rhs:has(.estimatePair){text-wrap:wrap}
-#ts td .hypSymbol{white-space:nowrap}
 
 
 .tooltip.withTabs{
@@ -857,6 +865,19 @@ button:disabled{cursor:default}
  padding:12px 16px 15px;scrollbar-color:#89afa4 transparent;scrollbar-width:thin
 }
 .infoPage .generalRule{margin:0}
+#tip .tipComparison{border-top:1px solid #ffffff38;padding:0;margin-top:10px}
+#tip .tipComparison summary{color:inherit;font-weight:700;padding:10px 0;line-height:1.4}
+#tip .tipComparison summary:hover{color:#d7ece3}
+#tip .tipComparison .equation{font-size:var(--equation-size)}
+#tip .tipComparison table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:10px}
+#tip .tipComparison th,#tip .tipComparison td{
+ padding:6px 3px;border-bottom:1px solid #ffffff38;text-align:center;
+ overflow-wrap:anywhere;font-size:var(--caption-size);line-height:1.35
+}
+#tip .tipComparison th:first-child,#tip .tipComparison td:first-child{text-align:left}
+#tip .tipComparison th:first-child{width:34%}
+#tip .tipComparison td .hypSymbol{white-space:nowrap}
+#tip .tipComparison .tt-row{font-weight:700}
 .infoPage>em:first-child{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #ffffff38}
 @media(any-pointer:coarse){.infoTabs button{min-height:42px}}
 .tooltip .tipEquation{
@@ -879,6 +900,9 @@ button:disabled{cursor:default}
 #tip b{font-weight:700}
 #tip .tipEquation{white-space:normal;color:white}
 #tip .tipEquation:last-child{margin-bottom:0}
+#tip.withFCalculation{width:min(365px,calc(100vw - 24px))}
+#tip .fCalculation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px}
+@media(max-width:380px){#tip .fCalculation{margin-inline:-10px}}
 #tip .tipEquation .coef,#tip .tipEquation .ratio{font-size:1em}
 #tip .tipEquation .frac{font-size:1em}
 #tip .tipEquation sub{line-height:0}
@@ -890,7 +914,11 @@ button:disabled{cursor:default}
 #tip .infoPage small{font:inherit}
 #tip .infoPage[hidden]{display:none}
 .graph .method .numeric{column-gap:.55em}
-#plotNote b{font-size:1.3em}
+#plotNote p{margin:0}
+#plotNote p+p{margin-top:4px}
+#plotNote .axisNote{display:flex;align-items:center;justify-content:center;gap:8px;text-wrap:balance}
+#plotNote .axisNote b{flex:none;font-size:1.35em;line-height:1;color:var(--ink)}
+#plot .axisArrow{font-size:1.25em;font-weight:900}
 #legend:has(+ #plotNote:not([hidden])){margin-bottom:4px}
 #legend>span:nth-child(2)>i{border-width:3px}
 #legend>span>span>i{font-family:var(--math-face)}
@@ -933,7 +961,7 @@ button:disabled{cursor:default}
 .graph .statHead small{display:inline}
 .graph .statHead [data-tip]{margin-left:var(--info-gap);vertical-align:.02em}
 .graph .statHead .info{align-self:center}
-.exampleName,#sstRow{column-gap:var(--info-gap)}
+.exampleName{column-gap:var(--info-gap)}
 #decision .decisionline{gap:var(--info-gap)}
 #tip .tipEquation .frac sub{line-height:1}
 #tip .infoPage .tipEquation .nowrap{display:inline-block}
@@ -952,12 +980,6 @@ button:disabled{cursor:default}
 #legend{align-items:center}
 #legend span>span i{font-family:inherit}
 #plot svg{font-family:var(--sans)}
-#both p .ratio{font-size:var(--inline-math)}
-#ts .tt-stat{color:var(--f-stat);font-weight:700}
-#ts .tt-crit{color:var(--critical);font-weight:700}
-#ts .tt-prob{color:var(--p-area);font-weight:700}
-#ts .tt-row{color:var(--blue);font-weight:700}
-#ts .tt-row.reject{color:var(--red)}
 @container(max-width:540px){
  #legend{display:grid;grid-template-columns:max-content max-content;justify-content:center;gap:7px clamp(9px,4cqi,18px);margin-inline:4px}
  #legend>span:last-child:nth-child(3){grid-column:1/-1;justify-self:center}
@@ -968,12 +990,13 @@ button:disabled{cursor:default}
 }
 @container(max-width:410px){
  #h0,#h1{font-size:17px}
+ #h1 .hypText{font-size:15px}
  #variables>div{grid-template-columns:minmax(78px,auto) minmax(0,1fr)}
  #variables dt{font-size:14px}
 }
 @container(max-width:345px){
  .hypothesis>span:has(#h1){min-width:100px}
- .hypothesis small{font-size:12px}
+ .hypothesis small{font-size:13px}
  #legend{font-size:12px}
  .graph .stats{grid-template-columns:1fr}
 }
@@ -1023,7 +1046,7 @@ button:disabled{cursor:default}
 <label class="lessons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14Z"/></svg>
 <select id="lesson" aria-label="Çalışma biçimi veya ders örneği">
 <option value="">Serbest Çalışma</option><optgroup label="Ders Örnekleri">
-<option value="birth">1. Doğum Ağırlığı Modeli</option><option value="house">2. Konut Fiyatı Modeli</option><option value="ball">3. Beyzbol Oyuncularının Ücret Modeli</option>
+<option value="birth">1. Doğum Ağırlığı Modeli</option><option value="house">2. Konut Fiyatı Modeli</option><option value="ball">3. Ücret Modeli</option>
 </optgroup></select></label></div></header>
 <main>
 <div class="intro"><h1><span id="kind">Çoklu</span> Doğrusal Regresyonda <i>F</i>-Testi</h1>
@@ -1043,8 +1066,8 @@ button:disabled{cursor:default}
 <div class="modes df-modes" id="dfModes" role="group" aria-label="Payda serbestlik derecesini belirleme yöntemi"><button id="dfModel">Modelden Hesapla</button><button id="dfManual">Elle Ayarla</button></div>
 <div class="derived" id="dfs"></div><div id="vField" hidden>
  <div id="manualDf">
-  <span id="qExpression"></span><b id="qValue"></b>
-  <label for="vValue" id="vLabel"></label><span class="number"><input type="text" id="vValue" inputmode="numeric" autocomplete="off" aria-label="Paydadaki serbestlik derecesi (s.d.2)"></span>
+  <div class="manualDfRow"><span id="qExpression"></span><b id="qValue"></b></div>
+  <div class="manualDfRow"><label for="vValue" id="vLabel"></label><span class="number"><input type="text" id="vValue" inputmode="numeric" autocomplete="off" aria-label="Paydadaki serbestlik derecesi (s.d.2)"></span></div>
  </div>
  <input class="range" type="range" id="v" aria-label="Paydadaki serbestlik derecesi (s.d.2)"><div class="ends" id="vEnds" aria-hidden="true"></div>
 </div>
@@ -1059,7 +1082,7 @@ button:disabled{cursor:default}
 <div class="modelBody"><div id="models" class="eqs"></div><div id="lessonData" hidden></div></div>
 </details>
 <div class="restriction">
-<div class="choiceHeading"><strong class="choiceTitle" id="chooseTitle">Birlikte Test Edilecek Anakütle Parametreleri</strong><span data-tip="select"></span></div>
+<div class="choiceHeading"><strong class="choiceTitle" id="chooseTitle">Test Edilecek Eğim Parametreleri</strong><span data-tip="select"></span></div>
 <div class="picker"><div id="choices" role="group" aria-labelledby="chooseTitle"></div><span id="q" class="math"></span></div>
 <div id="maskNote" role="status" hidden></div>
 </div></div>
@@ -1093,10 +1116,9 @@ button:disabled{cursor:default}
 <button type="button" class="jumpLink back" id="toSettings" aria-controls="testSettings">Test Ayarlarına Dön</button>
 </article>
 <div class="card more">
-<details id="relation"><summary><span class="rSquared"><i>R</i><sup>2</sup></span> ve SSR ile Hesaplanan <i>F</i> İstatistiklerini Karşılaştır</summary>
-<div id="sstRow"><label for="sst">Toplam Kareler Toplamı: SST</label> <span data-tip="sst"></span><input id="sst" type="text" inputmode="decimal"></div><div id="both"></div>
+<details id="relation"><summary><span class="rSquared"><i>R</i><sup>2</sup></span> ve SSR Formülleri Neden Aynı <i>F</i> İstatistiğini Verir?</summary>
+<div id="fDerivation"></div>
 </details>
-<details id="tsquare" hidden><summary>Tek Kısıtta <i>t</i>-Testi ile <i>F</i>-Testi Arasındaki İlişki</summary><div id="ts"></div></details>
 </div>
 </div>
 </section>
@@ -1207,15 +1229,18 @@ const set=(id,str)=>{$(id).innerHTML=str};
 const press=(btn,on)=>btn.setAttribute('aria-pressed',String(on));
 const maxN=5000,maxDf=k=>maxN-k-1;
 let state,latest,help={},helpTitles={};
+const invalidInputs=new Map();
 function reset(key=''){
  closeTip();
+ invalidInputs.clear();
  const view=state?.pView??false,hide=state?.hide??false;
- const L=lessons[key], k=L?L.x.length:5;
- state={key,k,n:L?estimates[key].n:54,a:L?L.a:5,mask:L?L.mask:7,last:1<<(k-1),method:key==='ball'?'ss':'r2',
-  u:.5,r:.4,sst:100,pView:view,hide,adjusted:false,manual:false};
+ const L=lessons[key], k=L?L.x.length:5, mask=L?L.mask:7;
+ state={key,k,n:L?estimates[key].n:36,a:L?L.a:5,mask,last:1<<(k-1),
+  followOverall:k>1&&mask===all(k),method:key==='ball'?'ss':'r2',
+  u:.5,r:.34,sst:100,sstEntered:false,sstSliderMax:200,pView:view,hide,manual:false};
  if(state.mask!==all(k))state.last=state.mask;
  $('lesson').value=key;$('example').hidden=!L;
- $('modelPanel').open=!!L;$('relation').open=$('tsquare').open=false;
+ $('modelPanel').open=true;$('relation').open=false;
 
  $('maskNote').hidden=true;
  if(L){
@@ -1223,6 +1248,9 @@ function reset(key=''){
   $('caseDescription').textContent=L.note;
  }
  refresh();
+}
+function fFromR2(ru,rr,q,v){
+ return (ru-rr)*v/(q*(1-ru));
 }
 function current(){
  const {key,k,mask,n,a,method}=state;
@@ -1233,11 +1261,11 @@ function current(){
  const r=full?total:L?data.ss[mask]:ss?state.r:total*(1-state.r);
  const ru=!L&&!ss?state.u:1-u/total;
  const rr=full?0:!L&&!ss?state.r:1-r/total;
- const F=(!L&&!ss)?(ru-rr)*v/(q*(1-ru)):(r-u)*v/(q*u);
+ const F=(!L&&!ss)?fFromR2(ru,rr,q,v):(r-u)*v/(q*u);
  return {L,data,n,k,q,v,a,full,ss,vars,ru,rr,u,r,total,F};
 }
 function warn(m){
- const {n,k,v,ss,a,u,r,ru,rr,full,total}=m;
+ const {n,k,v,ss,a,u,r,ru,rr,total}=m;
  if(!Number.isInteger(n)||n>maxN||v<1)return 'Gözlem sayısı en az '+(k+2)+', en fazla '+maxN+' olmalıdır. Paydadaki serbestlik derecesi pozitif olmalıdır.';
  if(![1,5,10].includes(a))return 'Anlamlılık düzeyi olarak %1, %5 veya %10 seçin.';
  if(!ss){
@@ -1245,21 +1273,40 @@ function warn(m){
   if(!Number.isFinite(rr)||rr<0||rr>ru)return 'Kısıtlanmış modelin R² değeri 0 ile kısıtlanmamış modelin R² değeri arasında olmalıdır.';
  }else{
   if(!(u>0&&u<=1e12))return 'Kısıtlanmamış modelin SSR değeri pozitif olmalıdır (en fazla 10¹²).';
-  if(!(r>=u&&r<=1e12))return (full?'SST':'Kısıtlanmış modelin SSR değeri')+' kısıtlanmamış modelin SSR değerinden küçük olamaz (en fazla 10¹²).';
+  if(!(r>=u&&r<=1e12))return 'Kısıtlanmış modelin SSR değeri kısıtlanmamış modelin SSR değerinden küçük olamaz (en fazla 10¹²).';
  }
- if(!(total>0&&total<=1e12)||ss&&r>total)return 'SST pozitif olmalıdır ve kısıtlanmış modelin SSR değerinden küçük olamaz. En büyük değer 10¹²’dir.';
+ if(!(total>0&&total<=1e12)||ss&&r>total)return 'Pozitif ve birbiriyle uyumlu model değerleri girin. En büyük SSR değeri 10¹²’dir.';
  if(!Number.isFinite(m.F)||m.F<0||u<=0)return 'Girdiğiniz değerleri kontrol edin.';
  return '';
 }
+function losesR2Precision(m){
+ const {ru,rr,u,r,q,v,a,F}=m;
+ if(ru>=1||(u<r&&ru===rr))return true;
+ const convertedF=fFromR2(ru,rr,q,v);
+ if(!Number.isFinite(convertedF))return true;
+ const original=testValues(q,v,a/100,F),converted=testValues(q,v,a/100,convertedF);
+ if(original.reject!==converted.reject)return true;
+
+ // Ignore rounding ties and compare at the precision shown for the original statistic.
+ const [coefficient,exponent='0']=labels(original).F.split('e');
+ const places=coefficient.split('.')[1]?.length??0;
+ const displayStep=10**(Number(exponent)-places);
+ const numericTolerance=8*Number.EPSILON*Math.max(1,Math.abs(F),Math.abs(convertedF));
+ return Math.abs(F-convertedF)>=Math.max(displayStep,numericTolerance);
+}
 function switchMethod(ss){
  const m=current();
- if(ss===m.ss||warn(m))return;
+ if(ss===m.ss||invalidInputs.size||warn(m))return;
+ if(!ss&&!m.L&&losesR2Precision(m)){
+  $('problem').textContent='Bu değerler R²’ye dönüştürüldüğünde hesaplama hassasiyeti azalıyor. F istatistiğini SSR ile hesaplamaya devam edebilirsiniz.';
+  $('problem').hidden=false;
+  return;
+ }
  state.method=ss?'ss':'r2';
  if(m.full&&!m.L){
   if(!Number.isFinite(state.r)||(m.ss?state.r<m.u||state.r>m.total:state.r>m.ru||state.r<0))state.r=m.ss?m.total:0;
  }
  if(!m.L){
-  if(!ss && (m.ru>=1 || (m.u<m.r && m.ru===m.rr))){$('problem').hidden=false;$('problem').textContent='SSR ile SST arasındaki ölçek farkı bilgisayarın R² için ayırt edebileceği basamak sayısını aşıyor. SSR ile devam edebilirsiniz.';state.method='ss';return}
   state.u=ss?m.u:m.ru;
   state.r=ss?m.total*(1-state.r):1-state.r/m.total;
  }
@@ -1268,6 +1315,8 @@ function switchMethod(ss){
 function changeMask(mask){
  const s=state,whole=all(s.k);
  if(!mask){$('maskNote').hidden=false;$('maskNote').textContent='En az bir eğim parametresi seçin.';return}
+ // An explicit selection of all slopes follows the whole model when k changes.
+ s.followOverall=s.k>1&&mask===whole;
  if(mask===s.mask){$('maskNote').hidden=true;return}
  if(mask!==whole){
   s.last=mask;
@@ -1276,21 +1325,25 @@ function changeMask(mask){
    else s.r=clamp(s.r,0,s.u);
   }
  }
- s.mask=mask;s.adjusted=!s.key;
+ if((s.mask===whole)!==(mask===whole))invalidInputs.delete('r');
+ s.mask=mask;
  $('maskNote').hidden=true;refresh();
 }
 function setK(k){
  if(state.key||k===state.k)return;
- const old=state.k,wasFull=state.mask===all(old);
+ const old=state.k,wasFull=state.mask===all(old),available=all(k);
+ const kept=state.mask&available,previousSubset=state.last&available;
+ const fallback=1<<(k-1);
+ // Covering all slopes after shrinking k does not select slopes added later.
+ const next=state.followOverall?available:(kept||fallback);
  state.k=k;
+ state.followOverall=state.followOverall&&k>1;
  state.n=state.manual?Math.min(maxN,state.n-old+k):Math.max(k+2,state.n||0);
- state.last=1<<(k-1);
- let keep=state.mask&all(k);
- if(!keep||keep===all(k))keep=state.last;
- const next=wasFull&&old>1?all(k):keep;
- if(wasFull&&!state.key&&next!==all(k))state.r=state.method==='ss'?clamp(state.r,state.u,state.sst):clamp(state.r,0,state.u);
- state.mask=next;state.adjusted=true;
- if(next!==all(k))state.last=next;
+ if(wasFull&&next!==available)state.r=state.method==='ss'?clamp(state.r,state.u,state.sst):clamp(state.r,0,state.u);
+ if(wasFull!==(next===available))invalidInputs.delete('r');
+ state.mask=next;
+ if(next!==available)state.last=next;
+ else state.last=previousSubset&&previousSubset!==available?previousSubset:fallback;
  refresh();
 }
 function buildSelectors(){
@@ -1308,6 +1361,8 @@ const phone=matchMedia('(max-width:740px), (max-width:960px) and (max-height:500
 let expanded=false;
 function modelInputs(){
  $('layout').classList.toggle('phone',phone.matches);
+ if(phone.matches)$('aField').before($('restrictedZeroNote'));
+ else $('rField').append($('restrictedZeroNote'));
  $('modelSummary').hidden=!phone.matches;
  $('modelSummary').setAttribute('aria-expanded',String(expanded));
  for(const id of ['nField','kField','dfField'])$(id).hidden=phone.matches&&!expanded;
@@ -1334,17 +1389,21 @@ function control(id,title,value,min,max,step,disabled=false){
  set(id+'Label',title);
  field.disabled=disabled;
  const val=Number.isFinite(value)?value:min;
- if(document.activeElement!==field){
+ const draft=invalidInputs.get(id);
+ if(draft)field.value=draft.value;
+ else if(document.activeElement!==field){
   const digits=log?2:state.key?7:10;
   field.value=!Number.isFinite(value)?'':freeR2(id)?r2Text(val):num(val,digits);
  }
- field.style.width=Math.max(log?4:6,field.value.length+.6)+'ch';
- field.setAttribute('aria-invalid',String(!Number.isFinite(value)));
+ if(log)field.style.width=Math.max(4,field.value.length+.6)+'ch';
+ else field.parentElement.dataset.value=field.value;
+ field.setCustomValidity(draft?.error||'');
+ field.setAttribute('aria-invalid',String(!!draft||!Number.isFinite(value)));
  (log?$(id+'Axis'):range).hidden=$(id+'Ends').hidden=disabled;
  range.disabled=disabled;
  if(disabled)return;
  range.min=min;range.max=max;range.step=step;range.value=val;
- range.setAttribute('aria-valuetext',field.value);
+ range.setAttribute('aria-valuetext',draft?String(val):field.value);
  if(log){
   const pos=x=>100*Math.log(x/min)/Math.log(max/min);
   $(id+'Axis').style.setProperty('--df-pos',pos(+range.value)+'%');
@@ -1369,7 +1428,10 @@ function settings(m){
  const rmax=Number.isFinite(r)&&r>0?r:total;
  const umin=Number.isFinite(u)&&u>0?u:0;
  control('u',numberTitle('Kısıtlanmamış Model',ss?S('ur'):R('ur')),ss?u:ru,ss?Math.min(.01,u,rmax):rb,ss?rmax:Math.max(.99,rb,ub),'any',!!L);
- control('r',numberTitle('Kısıtlanmış Model',ss?S('r')+(full?' = SST':''):R('r')),ss?r:rr,ss?umin:0,ss?total:ub,'any',!!L||full);
+ if(ss&&full&&!L&&total>state.sstSliderMax)state.sstSliderMax=Math.min(1e12,total*2);
+ const restrictedMax=ss?(full?state.sstSliderMax:total):ub;
+ control('r',numberTitle('Kısıtlanmış Model',ss?S('r'):R('r')),ss?r:rr,ss?umin:0,restrictedMax,'any',!!L||full&&!ss);
+ $('restrictedZeroNote').hidden=ss||!full;
 
  document.querySelectorAll('[data-a]').forEach(el=>press(el,+el.dataset.a===a));
  control('n',numberTitle('Gözlem Sayısı','<i>n</i>'),n,k+2,maxN,1,!!L||manual);
@@ -1398,11 +1460,7 @@ function settings(m){
  // Test türü, tüm eğim parametrelerinin seçili olup olmadığına bağlıdır.
  $('lessonStatus').hidden=!L||(mask===L.mask&&a===L.a);
  if(L)$('caseDescription').textContent=mask===L.mask?L.note:'Seçtiğiniz parametrelere göre kısıtlanmış model ve test sonuçları güncellenir.';
- set('chooseTitle',q===1&&k>1?'Test Edilecek Anakütle Parametresi':full?'Test Edilen Tüm Eğim Parametreleri':'Birlikte Test Edilecek Anakütle Parametreleri');
- $('maskNote').hidden=!(state.adjusted&&!full&&!L);
- if(!$('maskNote').hidden)set('maskNote','Kısıtlar değişti. Kısıtlanmış modelin '+(ss?S('r'):R('r'))+' değerini kontrol edin.');
- $('sst').disabled=!!L;
- if(document.activeElement!==$('sst'))$('sst').value=num(total,8);
+ $('maskNote').hidden=true;
  $('reset').title=L?$('caseName').textContent+' için başlangıç ayarlarına dön':'Serbest Çalışma için başlangıç değerlerine dön';
 }
 function models(m){
@@ -1442,7 +1500,7 @@ function formula(m,ss,numeric){
  while(places<16&&u!==r&&num(u,places)===num(r,places))places++;
  const fmt=x=>u!==r&&num(u,places)===num(r,places)?String(x):num(x,places);
  const U=numeric?fmt(u):ss?S('ur'):R('ur');
- const B=numeric?fmt(r):ss?(full?'SST':S('r')):R('r');
+ const B=numeric?fmt(r):ss?S('r'):R('r');
  const restrictions=numeric?q:(full?'<i>k</i>':'<i>q</i>'),v=numeric?n+' − '+k+' − 1':'<i>n</i> − <i>k</i> − 1';
  const top=ss?'('+B+' − '+U+')':full?U:'('+U+' − '+B+')';
  return frac(top+' / '+restrictions,(ss?U:'(1 − '+U+')')+' / ('+v+')');
@@ -1452,44 +1510,74 @@ const modelNote='<em class="modelNote">Aşağıdaki açıklama, seçtiğiniz tes
 const settingsNote='<em>Aşağıdaki açıklama, seçtiğiniz test türüne ve Test Ayarları’ndaki değerlere göre hazırlanmıştır.</em>';
 function labels(t){
  const {F,c,p,prop,eq}=t;
- const digits=(x,y)=>{let d=4;while(d<12&&!eq&&x.toFixed(d)===y.toFixed(d))d++;return d};
- const d=digits(F,c),pd=digits(p,prop);
+ const digits=(x,y,start)=>{
+  let d=start;
+  while(d<15&&!eq&&x.toFixed(d)===y.toFixed(d))d++;
+  return d;
+ };
+ const d=digits(F,c,2),pd=digits(p,prop,4);
  const bound=p<.0001?'&lt;':p>=.99995&&F!==0?'&gt;':'';
  const pv=bound?(p<.0001?'0.0001':'0.9999'):fix(p,pd);
- return {F:show(F,d),c:show(c,d),p:(bound?bound+' ':'')+pv,pv,bound,alpha:prop.toFixed(2),relation:bound||(F===0?'=':'≈')};
+ const text={F:show(eq?c:F,d),c:show(c,d),p:(bound?bound+' ':'')+pv,pv,bound,alpha:prop.toFixed(2),relation:bound||(F===0?'=':'≈')};
+ if(F>0&&Number(F.toFixed(2))===0){
+  text.F=show(F,Math.ceil(-Math.log10(F)));
+  text.F=statisticForProbability(t,text);
+ }
+ return text;
 }
 const printedTable={"10":{"10":[3.29,2.92,2.73,2.61,2.52],"11":[3.23,2.86,2.66,2.54,2.45],"12":[3.18,2.81,2.61,2.48,2.39],"13":[3.14,2.76,2.56,2.43,2.35],"14":[3.1,2.73,2.52,2.39,2.31],"15":[3.07,2.7,2.49,2.36,2.27],"16":[3.05,2.67,2.46,2.33,2.24],"17":[3.03,2.64,2.44,2.31,2.22],"18":[3.01,2.62,2.42,2.29,2.2],"19":[2.99,2.61,2.4,2.27,2.18],"20":[2.97,2.59,2.38,2.25,2.16],"21":[2.96,2.57,2.36,2.23,2.14],"22":[2.95,2.56,2.35,2.22,2.13],"23":[2.94,2.55,2.34,2.21,2.11],"24":[2.93,2.54,2.33,2.19,2.1],"25":[2.92,2.53,2.32,2.18,2.09],"26":[2.91,2.52,2.31,2.17,2.08],"27":[2.9,2.51,2.3,2.17,2.07],"28":[2.89,2.5,2.29,2.16,2.06],"29":[2.89,2.5,2.28,2.15,2.06],"30":[2.88,2.49,2.28,2.14,2.05],"40":[2.84,2.44,2.23,2.09,2.0],"60":[2.79,2.39,2.18,2.04,1.95],"90":[2.76,2.36,2.15,2.01,1.91],"120":[2.75,2.35,2.13,1.99,1.9],"∞":[2.71,2.3,2.08,1.94,1.85]},"5":{"10":[4.96,4.1,3.71,3.48,3.33],"11":[4.84,3.98,3.59,3.36,3.2],"12":[4.75,3.89,3.49,3.26,3.11],"13":[4.67,3.81,3.41,3.18,3.03],"14":[4.6,3.74,3.34,3.11,2.96],"15":[4.54,3.68,3.29,3.06,2.9],"16":[4.49,3.63,3.24,3.01,2.85],"17":[4.45,3.59,3.2,2.96,2.81],"18":[4.41,3.55,3.16,2.93,2.77],"19":[4.38,3.52,3.13,2.9,2.74],"20":[4.35,3.49,3.1,2.87,2.71],"21":[4.32,3.47,3.07,2.84,2.68],"22":[4.3,3.44,3.05,2.82,2.66],"23":[4.28,3.42,3.03,2.8,2.64],"24":[4.26,3.4,3.01,2.78,2.62],"25":[4.24,3.39,2.99,2.76,2.6],"26":[4.23,3.37,2.98,2.74,2.59],"27":[4.21,3.35,2.96,2.73,2.57],"28":[4.2,3.34,2.95,2.71,2.56],"29":[4.18,3.33,2.93,2.7,2.55],"30":[4.17,3.32,2.92,2.69,2.53],"40":[4.08,3.23,2.84,2.61,2.45],"60":[4.0,3.15,2.76,2.53,2.37],"90":[3.95,3.1,2.71,2.47,2.32],"120":[3.92,3.07,2.68,2.45,2.29],"∞":[3.84,3.0,2.6,2.37,2.21]},"1":{"10":[10.04,7.56,6.55,5.99,5.64],"11":[9.65,7.21,6.22,5.67,5.32],"12":[9.33,6.93,5.95,5.41,5.06],"13":[9.07,6.7,5.74,5.21,4.86],"14":[8.86,6.51,5.56,5.04,4.69],"15":[8.68,6.36,5.42,4.89,4.56],"16":[8.53,6.23,5.29,4.77,4.44],"17":[8.4,6.11,5.18,4.67,4.34],"18":[8.29,6.01,5.09,4.58,4.25],"19":[8.18,5.93,5.01,4.5,4.17],"20":[8.1,5.85,4.94,4.43,4.1],"21":[8.02,5.78,4.87,4.37,4.04],"22":[7.95,5.72,4.82,4.31,3.99],"23":[7.88,5.66,4.76,4.26,3.94],"24":[7.82,5.61,4.72,4.22,3.9],"25":[7.77,5.57,4.68,4.18,3.85],"26":[7.72,5.53,4.64,4.14,3.82],"27":[7.68,5.49,4.6,4.11,3.78],"28":[7.64,5.45,4.57,4.07,3.75],"29":[7.6,5.42,4.54,4.04,3.73],"30":[7.56,5.39,4.51,4.02,3.7],"40":[7.31,5.18,4.31,3.83,3.51],"60":[7.08,4.98,4.13,3.65,3.34],"90":[6.93,4.85,4.01,3.54,3.23],"120":[6.85,4.79,3.95,3.48,3.17],"∞":[6.63,4.61,3.78,3.32,3.02]}};
 const fi='<i>F</i>-ist',cv='<i>c</i>',pv='<i>p</i>-değeri';
 const eqn=content=>'<span class="tipEquation">'+content+'</span>';
 const alphaDefinition=zero+' doğruyken '+zero+'’ı reddetme olasılığına <b>anlamlılık düzeyi</b> denir ve <i>α</i> ile gösterilir.';
 const alphaLine=a=>'<b>Anlamlılık Düzeyi (α)</b> = '+pct(a)+' = '+(a/100).toFixed(2);
+// Keep the displayed probability reproducible from the statistic in the example.
+function statisticForProbability({F,q,v},text){
+ if(text.bound)return text.F;
+ let value=text.F;
+ const places=text.pv.split('.')[1].length;
+ let digits=value.split('.')[1]?.length||0;
+ while(fix(fTail(Number(value),q,v),places)!==text.pv){
+  if(digits>=15||value.includes('e'))return String(F);
+  value=fix(F,++digits);
+ }
+ return value;
+}
 function criticalExample(q,v,a,text){
  const [table,page]={10:['G.3a',4],5:['G.3b',5],1:['G.3c',6]}[a];
  const link='<a class="tableLink" target="_blank" rel="noopener noreferrer" href="https://akademiekonometri.netlify.app/repo/akek/courses/ekonometri-i/Istatistiksel_Tablolar_-_Wooldridge.pdf#page='+page+'"><i>F</i> Tablosunu Aç · Wooldridge, Tablo '+table+' ↗</a>';
  const data=printedTable[a],row=x=>fix(data[x][q-1],2);
  const rows=Object.keys(data).map(Number).filter(Number.isFinite).sort((x,y)=>x-y);
- const steps=[`Derste kullandığımız <i>F</i> tablolarından ${pct(a)} anlamlılık düzeyine karşılık gelen tabloyu (Wooldridge, Tablo ${table}) açın. Paydaki serbestlik derecesi ${q} olduğundan <b>${q}</b> sütununu seçin.`];
+ const tableStart=`Derste kullandığımız <i>F</i> tablolarından ${pct(a)} anlamlılık düzeyine karşılık gelen tabloyu (Wooldridge, Tablo ${table}) açın. Önce <b>Numerator Degrees of Freedom</b> başlığı altında paydaki serbestlik derecesine <b>(${df1} = ${q})</b> karşılık gelen sütunu seçin`;
+ const denominator=`<b>Denominator Degrees of Freedom</b> başlığı altında paydadaki serbestlik derecesine <b>(${df2} = ${v})</b> karşılık gelen satırı`;
+ const steps=[];
  if(data[v]){
-  steps.push(`Ardından paydadaki serbestlik derecesine karşılık gelen <b>${v}</b> satırını bulun. Bu satır ile seçtiğiniz sütunun kesişiminde <b>${row(v)}</b> değerini okursunuz.`,
-   'Tabloda kritik değer iki ondalık basamağa yuvarlanmıştır.');
+  steps.push(`${tableStart}. Ardından ${denominator} bulun. Bu satır ile seçtiğiniz sütunun kesişiminde <b>${row(v)}</b> değerini bulursunuz.`,
+   `Tablodan bulduğumuz bu değer sağ kuyruktaki kritik değerdir (${cv} = ${row(v)}).`);
+  if(text.c.split('.')[1].length>2){
+   steps.push(`Tabloda kritik değer iki ondalık basamağa yuvarlanmıştır. Bu örnekte karar verirken kritik değerin daha hassas gösterimini kullanırız (${cv} ≈ ${text.c}).`);
+  }
  }else{
-  steps.push(`Paydadaki serbestlik derecesi ${v} olduğu için ${v} satırına bakmamız gerekir. Ancak bu satır tabloda yer almamaktadır.`);
+  steps.push(`${tableStart}. Ardından ${denominator} bulmanız gerekir. Ancak tabloda bu satır bulunmamaktadır.`);
   if(v<rows[0]){
    steps.push(`Tablodaki ilk satır ${rows[0]} serbestlik derecesine aittir. Bu satırda okuduğumuz ${row(rows[0])} değeri, ${v} serbestlik derecesi için aradığımız kritik değerden küçüktür.`);
   }else if(v>rows.at(-1)){
-   steps.push(`Bu durumda yaklaşık bir değer bulmak için <b>∞</b> satırını kullanabiliriz. Bu satır ile ${q} sütununun kesişiminde <b>${row('∞')}</b> değerini okuruz.`,
-    `Paydaki serbestlik derecesi sabitken paydadaki serbestlik derecesi arttıkça kritik değer ∞ satırındaki değere yakınsar.`);
+   const limit=row('∞');
+   const suffix=['a','e','ye','e','e','e','ya','ye','e','a'][Number(limit.at(-1))];
+   steps.push(`Bu durumda, paydadaki serbestlik derecesi ${rows.at(-1)}’den büyük olduğu için kritik değeri yaklaşık olarak belirlemek amacıyla <i>F</i> tablosundaki <b>sonsuz (∞) satırını</b> kullanabiliriz. Bu satır ile seçtiğimiz sütunun kesişiminde aşağıdaki kritik değeri buluruz.`+
+    eqn(`${df2} = ∞ &nbsp; → &nbsp; ${cv} = ${limit}`),
+    `Paydaki serbestlik derecesi sabitken, paydadaki serbestlik derecesi arttıkça kritik değer seçtiğimiz sütunun sonsuz (∞) satırındaki değere yakınsar. Dolayısıyla paydadaki serbestlik derecesi ${v} olduğunda kritik değer ${limit}’${suffix} yakın olmalıdır.`);
   }else{
    const i=rows.findIndex(x=>x>v),lo=rows[i-1],hi=rows[i];
-   steps.push(`Seçilen serbestlik derecesi tabloda yer alan <b>${lo}</b> ve <b>${hi}</b> değerleri arasındadır. Aynı sütunda bu iki satıra bakalım.`+
-    eqn(`${df2} = ${lo} &nbsp; → &nbsp; ${cv} ≈ ${row(lo)}<br>${df2} = ${hi} &nbsp; → &nbsp; ${cv} ≈ ${row(hi)}`)+
-    'Aradığımız kritik değer, bu iki satıra karşılık gelen kritik değerlerin arasındadır.');
+   steps.push(`Bu durumda, paydadaki serbestlik derecesi (${df2}) için tabloda ${v} değerine en yakın alt ve üst değerlere (${lo} ve ${hi}) karşılık gelen satırlara bakabiliriz. Bu satırlar ile seçtiğimiz sütunun kesişiminde aşağıdaki kritik değerleri buluruz.`+
+    eqn(`${df2} = ${lo} &nbsp; → &nbsp; ${cv} = ${row(lo)}<br>${df2} = ${hi} &nbsp; → &nbsp; ${cv} = ${row(hi)}`)+
+    `Dolayısıyla paydadaki serbestlik derecesi ${v} olduğunda kritik değer ${row(hi)} ile ${row(lo)} arasında olmalıdır.`);
   }
+  steps.push(`Bu uygulama, <i>F</i> dağılımının matematiksel özelliklerinden yararlanarak ${df1} = ${q}, ${df2} = ${v} ve α = ${pct(a)} için kritik değeri <b>${cv} = ${text.c}</b> olarak hesaplar.`);
  }
- steps.push(`Bu uygulama, ${dist(q,v)} dağılımının matematiksel özelliklerinden yararlanarak sağında ${pct(a)} alan bırakan kritik değeri hesaplar.${eqn(cv+' ≈ '+text.c)}${v>120?'<small>Uygulama test kararını seçilen serbestlik derecelerine göre verir.</small>':''}${link}`);
+ steps[steps.length-1]+=link;
  return steps;
 }
-function infoContent(m,t){
+function infoContent(m,t,tComparison){
  const {q,k,n,v,a,L,ss,full,vars}=m;
  const body=parts=>parts.filter(Boolean).map(s=>'<p>'+s+'</p>').join('');
  const plain=(id,title,...parts)=>{helpTitles[id]=title;help[id]=body(parts)};
@@ -1502,98 +1590,113 @@ function infoContent(m,t){
   : '';
  plain('n','Gözlem sayısı','Regresyon modelinin tahmininde kullanılan toplam gözlem adedine <b>gözlem sayısı</b> denir ve <i>n</i> ile gösterilir.',
  'Gözlem sayısı varsayımına göre, modelin tahmin edilebilmesi için gözlem sayısı en az anakütle parametrelerinin sayısı kadar olmalıdır.'+eqn('<i>n</i> ≥ <i>k</i> + 1'),
- 'Model tahmin edildikten sonra <i>F</i>-testini uygulayabilmek için paydadaki serbestlik derecesi pozitif olmalıdır.'+eqn(df2+' = <i>n</i> − (<i>k</i> + 1) = <i>n</i> − <i>k</i> − 1 &gt; 0<br><i>n</i> &gt; <i>k</i> + 1'),
+ 'Model tahmin edildikten sonra <i>F</i>-testini uygulayabilmek için paydadaki serbestlik derecesi (s.d.2) pozitif olmalıdır.'+eqn(df2+' = <i>n</i> − (<i>k</i> + 1) = <i>n</i> − <i>k</i> − 1 &gt; 0<br><i>n</i> &gt; <i>k</i> + 1'),
  lessonNote('gözlem sayısı (<i>n</i>) sabittir.'));
  plain('k','Bağımsız değişken sayısı','<i>k</i>, kısıtlanmamış modeldeki <b>bağımsız değişken sayısı</b>dır.',
  L?lessonNote('bağımsız değişken sayısı (<i>k</i>) sabittir.','seçmek')
   :'Bu uygulamada <i>k</i> en fazla 5 olabilir. Uygulama, seçtiğiniz <i>k</i> değerine göre modelleri ve test edilebilecek eğim parametrelerini otomatik olarak günceller.');
- plain('df','Serbestlik dereceleri','<i>F</i> dağılımının iki <b>serbestlik derecesi</b> vardır. İlk sırada paydaki, ikinci sırada paydadaki serbestlik derecesi yer alır.',
- 'Paydaki serbestlik derecesi '+zero+' hipotezindeki bağımsız doğrusal kısıt sayısına eşittir.'+eqn(df1+' = <i>q</i>'),
+ plain('df','Serbestlik dereceleri','<i>F</i> dağılımının iki <b>serbestlik derecesi</b> vardır. İlk sırada paydaki serbestlik derecesi (s.d.1), ikinci sırada paydadaki serbestlik derecesi (s.d.2) yer alır.',
+ 'Paydaki serbestlik derecesi, '+zero+' hipotezindeki bağımsız kısıt sayısına eşittir.'+eqn(df1+' = <i>q</i>'),
  'Paydadaki serbestlik derecesini bulmak için gözlem sayısından kısıtlanmamış modelde tahmin edilen parametre sayısını çıkarırız.'+eqn(df2+' = <i>n</i> − (<i>k</i> + 1) = <i>n</i> − <i>k</i> − 1'),
  L?lessonNote('paydaki serbestlik derecesi ('+df1+'), seçtiğiniz kısıt sayısına (<i>q</i>) göre değişir. Gözlem sayısı (<i>n</i>) ve bağımsız değişken sayısı (<i>k</i>) sabit olduğundan paydadaki serbestlik derecesi ('+df2+') de sabittir.','girmek','değerlerinizi')
   :'<b>Modelden Hesapla</b> seçeneğinde uygulama, seçtiğiniz <i>n</i> ve <i>k</i> değerlerini kullanarak paydadaki serbestlik derecesini hesaplar.',
  L?'':'<b>Elle Ayarla</b> seçeneğinde paydadaki serbestlik derecesini siz belirlersiniz. Uygulama gözlem sayısını otomatik olarak hesaplar.'+eqn('<i>n</i> = '+df2+' + <i>k</i> + 1'));
- const names=indices=>list(indices.map(i=>'<i class="modelVar">'+(L?L.x[i-1]:X(i))+'</i>'));
+ const modelVariable=i=>'<i class="modelVar">'+(L?L.x[i-1]:X(i))+'</i>';
+ const names=indices=>list(indices.map(modelVariable));
  const kept=ids(k).filter(i=>!vars.includes(i));
  const series=vars.map(b).join(' = ')+' = 0';
  const nullLine=eqn(zero+': '+series);
- const alt=q===1?b(vars[0])+' ≠ 0':'Seçilen eğim parametrelerinden en az biri sıfırdan farklıdır.';
+ const alt=q===1?b(vars[0])+' ≠ 0':zero+' doğru değildir.';
+ const restrictionCount=full
+  ? (k===1?'Modeldeki tek eğim parametresi sınandığı için paydaki serbestlik derecesi ('+df1+') 1 olur.'
+    :'Modeldeki '+k+' eğim parametresinin tamamı sınandığı için paydaki serbestlik derecesi ('+df1+') '+q+' olur.')
+  : 'Seçilen parametre sayısı '+q+' olduğu için paydaki serbestlik derecesi ('+df1+') de '+q+' olur.';
  const unrestricted='<b>Kısıtlanmamış model</b> (<i>unrestricted model</i>), '+zero+' hipotezinde belirtilen kısıtların uygulanmadığı modeldir. Yani başlangıçta verilen modelin kendisidir.';
  const restricted='<b>Kısıtlanmış model</b> (<i>restricted model</i>), '+zero+' hipotezinde belirtilen kısıtların başlangıçta verilen modele uygulanmasıyla elde edilen modeldir.';
- const removed=full?'tüm bağımsız değişkenler':names(vars)+(q===1?' bağımsız değişkeni':' bağımsız değişkenleri');
+ const zeroTerms=list(vars.map(i=>'<span class="nowrap">'+b(i)+(L?' ':'')+modelVariable(i)+'</span>'));
  tabs('models','Modeller','Kısıtlar Modeli Nasıl Değiştirir?',[unrestricted,restricted],
-  ['<b>Mevcut Durum</b>'+nullLine,zero+' hipotezinde belirtilen kısıtları modele uyguladığımızda '+removed+' modelden çıkarılır.',
-  full?'Böylece modelde yalnızca sabit terim ve hata terimi kalır.':'Böylece modelde '+names(kept)+(kept.length===1?' bağımsız değişkeni':' bağımsız değişkenleri')+' kalır.'],modelNote);
- tabs('select','Test edilecek anakütle parametreleri','Kısıt Sayısı Nasıl Belirlenir?',
- ['Seçtiğiniz her eğim parametresi '+zero+' hipotezinde sıfıra eşitlenir. Bu eşitliklerin her biri bir kısıttır. <b>Kısıt sayısı</b> <i>q</i> ile gösterilir.',
-  'Tüm eğim parametrelerini seçtiğinizde regresyonun bütün olarak anlamlılığını test edersiniz. Bu durumda <i>q</i> = <i>k</i> olur. Sabit terim '+b(0)+' her iki modelde de yer alır.',
-  L?'Seçiminize göre uygulama aynı gözlemlerle tahmin edilmiş kısıtlanmış modelin sonuçlarını getirir.':'Serbest Çalışma’da seçiminizi değiştirdiğinizde kısıtlanmış modele ait değeri kendi modelinize göre girin.'],
+  ['<b>Mevcut Durum</b>'+nullLine,
+   zero+' hipotezindeki kısıtları modele uyguladığımızda '+zeroTerms+(q===1?' terimi':' terimleri')+' sıfır olur ve kısıtlanmış modelin denkleminde yer almaz.',
+   full?'Böylece modelde yalnızca sabit terim ve hata terimi kalır.':'Böylece modelde '+names(kept)+(kept.length===1?' bağımsız değişkeni':' bağımsız değişkenleri')+' kalır.'],modelNote);
+ tabs('select','Test edilecek eğim parametreleri','Kısıt Sayısı Nasıl Belirlenir?',
+ [zero+' hipotezinde bir eğim parametresini sıfıra eşitleyen her eşitlik bir kısıt olarak kabul edilir. <b>Toplam kısıt sayısı</b> <i>q</i> ile gösterilir.',
+  zero+' hipotezinde tüm eğim parametrelerini sıfıra eşitlediğinizde regresyonun bütün olarak anlamlılığını test edersiniz. Bu durumda kısıt sayısı bağımsız değişken sayısına eşittir (<i>q</i> = <i>k</i>).',
+  'Regresyonun bütün olarak anlamlılığı sınanırken sabit terim '+b(0)+' kısıtlara dahil edilmez. Bu uygulamada birlikte anlamlılık testi için de yalnızca eğim parametreleri seçilebilir.'],
  ['<b>Mevcut Durum</b>'+nullLine,'<b>Alternatif Durum</b>'+eqn(one+': '+alt),
-  'Seçilen eğim parametresi sayısı '+q+' olduğu için paydaki serbestlik derecesi de '+q+' olur.'+eqn(df1+' = <i>q</i> = '+q)],modelNote);
+  q>1?zero+' doğru değilse, seçilen eğim parametrelerinden en az biri sıfırdan farklıdır.':'',
+  restrictionCount+eqn(df1+' = <i>q</i> = '+(full?'<i>k</i> = ':'')+q)],modelNote);
+ if(tComparison)help.select[1]+='<details class="tipComparison"><summary>Tek Kısıt İçin <i>t</i>-Testi ile <i>F</i>-Testi Arasındaki İlişki</summary>'+tComparison+'</details>';
  const metric=ss?S:R;
- const unrestrictedNote=lessonNote(metric('ur')+' değeri sabittir.');
- const restrictedNote=lessonNote(metric('r')+' değeri, birlikte test etmek üzere seçtiğiniz anakütle parametrelerine göre otomatik olarak güncellenir.');
- const common='Aynı gözlemler ve aynı bağımlı değişken kullanıldığında ';
+ const unrestrictedNote=lessonNote('kısıtlanmamış modelin '+metric('ur')+' değeri, seçtiğiniz eğim parametreleri değiştiğinde aynı kalır.');
+ const restrictedNote=lessonNote('kısıtlanmış modelin '+metric('r')+' değeri, seçtiğiniz eğim parametrelerine göre otomatik olarak güncellenir.');
  if(!ss){
   const meaning='<b>Determinasyon katsayısı</b> (R²), bağımlı değişkendeki toplam değişkenliğin model tarafından açıklanan oranını gösterir.';
-  plain('u','Kısıtlanmamış model',unrestricted,meaning,R('ur')+', kısıtlanmamış modele ait determinasyon katsayısıdır. Alt indisteki <i>ur</i> (<i>unrestricted</i>), kısıtlanmamış modeli ifade eder.',unrestrictedNote);
-  plain('r','Kısıtlanmış model',restricted,meaning,R('r')+', kısıtlanmış modele ait determinasyon katsayısıdır. Alt indisteki <i>r</i> (<i>restricted</i>), kısıtlanmış modeli ifade eder.',
+  plain('u','Kısıtlanmamış model',unrestricted,meaning,'<b>'+R('ur')+'</b>, kısıtlanmamış modele ait determinasyon katsayısıdır. Alt indisteki <i>ur</i> (<i>unrestricted</i>), kısıtlanmamış modeli ifade eder.',unrestrictedNote);
+  plain('r','Kısıtlanmış model',restricted,meaning,'<b>'+R('r')+'</b>, kısıtlanmış modele ait determinasyon katsayısıdır. Alt indisteki <i>r</i> (<i>restricted</i>), kısıtlanmış modeli ifade eder.',
    'Unutulmamalıdır ki R² tamamen matematiksel bir ölçüttür. Aynı gözlemler ve aynı bağımlı değişken kullanıldığında, modelden bir veya daha fazla bağımsız değişken çıkarılırsa R² genellikle azalır, ancak aynı da kalabilir. Dolayısıyla iki modelin R² değerleri arasında aşağıdaki ilişki vardır.'+eqn(R('ur')+' ≥ '+R('r')),
    full?'Tüm eğim parametrelerini sıfıra eşitlediğimizde modelde bağımsız değişken kalmaz. Dolayısıyla '+R('r')+' = 0 olur.':'',restrictedNote);
  }else{
-  const meaning='Gözlenen değer (<i class="residualSymbol">y</i>) ile tahmin edilen değer (<i class="residualSymbol yhat">y</i>) arasındaki farka <b>kalıntı</b> (<i class="residualSymbol yhat">u</i>) denir. Kalıntıların karelerini toplayarak <b>kalıntı kareleri toplamını</b> (SSR, <i>Residual Sum of Squares</i>) elde ederiz.';
-  plain('u','Kısıtlanmamış model',unrestricted,meaning,S('ur')+', kısıtlanmamış modele ait kalıntı kareleri toplamıdır. Alt indis <i>ur</i>, kısıtlanmamış modeli belirtir.',unrestrictedNote);
-  plain('r','Kısıtlanmış model',restricted,meaning,S('r')+', kısıtlanmış modele ait kalıntı kareleri toplamıdır. Alt indis <i>r</i>, kısıtlanmış modeli belirtir.',
-   common+'kısıtlar uygulandığında kalıntı kareleri toplamı artar veya aynı kalır.'+eqn(S('r')+' ≥ '+S('ur')),
-   full?'Modelde bağımsız değişken kalmadığı için her gözlemin tahmin edilen değeri örneklem ortalamasıdır. Dolayısıyla '+S('r')+' toplam kareler toplamına (SST) eşittir.':'',
-   full&&!L?'SST değerini aşağıdaki <b>R² ve SSR ile Hesaplanan <i>F</i> İstatistiklerini Karşılaştır</b> bölümünde değiştirebilirsiniz.':restrictedNote);
+  const meaning='Gözlenen değer (<i class="residualSymbol">y</i>) ile tahmin edilen değer (<i class="residualSymbol yhat">y</i>) arasındaki farka kalıntı (<i class="residualSymbol yhat">u</i>) denir. Kalıntıların karelerini toplayarak <b>kalıntı kareleri toplamını</b> (SSR, <i>Residual Sum of Squares</i>) elde ederiz.';
+  plain('u','Kısıtlanmamış model',unrestricted,meaning,'<b>'+S('ur')+'</b>, kısıtlanmamış modele ait kalıntı kareleri toplamıdır. Alt indisteki <i>ur</i> (<i>unrestricted</i>), kısıtlanmamış modeli ifade eder.',unrestrictedNote);
+  plain('r','Kısıtlanmış model',restricted,meaning,'<b>'+S('r')+'</b>, kısıtlanmış modele ait kalıntı kareleri toplamıdır. Alt indisteki <i>r</i> (<i>restricted</i>), kısıtlanmış modeli ifade eder.',
+   'Unutulmamalıdır ki SSR tamamen matematiksel bir ölçüttür. Aynı gözlemler ve aynı bağımlı değişken kullanıldığında, modelden bir veya daha fazla bağımsız değişken çıkarılırsa SSR genellikle artar, ancak aynı da kalabilir. Dolayısıyla iki modelin SSR değerleri arasında aşağıdaki ilişki vardır.'+eqn(S('r')+' ≥ '+S('ur')),
+   restrictedNote);
  }
  plain('a','Anlamlılık düzeyi',alphaDefinition,'Örneğin %5 anlamlılık düzeyinde <span class="nowrap">(α = 0.05)</span>, '+zero+' doğruyken farklı örneklemlerle 100 kez hipotez testi yaptığımızda ortalamada 5 kez '+zero+'’ı yanlışlıkla reddederiz.');
- plain('sst','Toplam kareler toplamı','Bağımlı değişkenin örneklem ortalamasından sapmalarının kareleri toplamına <b>toplam kareler toplamı</b> (SST) denir.',
- 'Her iki modelde de aynı gözlemler ve aynı bağımlı değişken kullanıldığı için SST değişmez.',
- L?'':'Serbest Çalışma’da başlangıç değeri 100’dür. R² değerleri sabitken SST değişirse SSR değerleri değişir, <i>F</i> istatistiği aynı kalır.',
- !L&&ss&&!full?'Kısıtlanmış model için girdiğiniz SSR değeri SST’yi aşarsa uygulama SST’yi otomatik olarak artırır.':'');
  if(L)plain('case','Ders örneği',state.hide?'':L.detail,
   !state.hide&&state.key==='house'?'Dört eğim parametresini de sınadığımızda <i>q</i> = 4 olur. R² değerini 4’e böldüğümüzde yalnızca payı buluruz. <i>F</i> istatistiğini elde etmek için bu sonucu (1 − R²) / 83 değerine böleriz.':'',
   'Bu örnekte test edilecek eğim parametrelerini ve anlamlılık düzeyini seçebilirsiniz. <b>Sıfırla</b> butonu açık örneği başlangıç ayarlarına döndürür. <b>Serbest Çalış</b> butonuyla kendi değerlerinizi girebilirsiniz.');
  if(!t)return;
  const {F,c,p,prop,reject,eq}=t,text=labels(t);
  const verdict=zero+(reject?' reddedilir':' reddedilemez');
- const law=dist(q,v);
  const alpha=alphaLine(a);
  const cop=eq?'=':reject?'&gt;':'&lt;',pop=eq?'=':reject?'&lt;':'&gt;';
+ const numeratorDifference=ss
+  ? 'kısıtlanmış modelin SSR değerinden ('+S('r')+') kısıtlanmamış modelin SSR değerini ('+S('ur')+')'
+  : 'kısıtlanmamış modelin R² değerinden ('+R('ur')+') kısıtlanmış modelin R² değerini ('+R('r')+')';
+ const denominatorValue=ss?S('ur'):'1 − '+R('ur');
+ const degrees='<i>n</i> − <i>k</i> − 1';
+ const calculation=eqn('<span class="fCalculation"><span class="nowrap">'+fi+' = '+formula(m,ss,false)+'</span>'+
+  '<span class="nowrap">∼ '+dist('<i>q</i>',degrees)+'</span></span>');
  plain('f','F istatistiği','<strong><i>F</i> İstatistiği Nasıl Hesaplanır?</strong>',
- 'Aynı gözlemler ve aynı bağımlı değişken kullanılarak tahmin edilen kısıtlanmamış ve kısıtlanmış modelleri karşılaştırırız.',
- (ss?'Kısıtları uyguladığımızda SSR’de meydana gelen artışı':'Kısıtları uyguladığımızda R²’de meydana gelen azalmayı')+' kısıt sayısına bölerek payı buluruz.',
- 'Paydayı bulmak için <span class="nowrap">'+(ss?S('ur'):'1 − '+R('ur'))+'</span> değerini paydadaki serbestlik derecesine <span class="nowrap">(<i>n</i> − <i>k</i> − 1)</span> böleriz.'+
- eqn(fi+' = '+formula(m,ss,false)),
- full?'Regresyonun bütün olarak anlamlılığını test ettiğimiz için <i>q</i> = <i>k</i> ve '+(ss?S('r')+' = SST':R('r')+' = 0')+' olur.':'',
- 'Klasik varsayımlar altında ve '+zero+' doğruyken <i>F</i> istatistiği, pay serbestlik derecesi <i>q</i> ve payda serbestlik derecesi <i>n</i> − <i>k</i> − 1 olan <i>F</i> dağılımına uyar.'+eqn(fi+' ∼ '+dist('<i>q</i>','<i>n</i> − <i>k</i> − 1')));
+ zero+' hipotezindeki kısıtları uygulamadan kısıtlanmamış modeli, bu kısıtları uygulayarak kısıtlanmış modeli tahmin ederiz.',
+ '<i>F</i> istatistiğinin payını bulmak için '+numeratorDifference+' çıkarır ve elde ettiğimiz farkı kısıt sayısına (<i>q</i>) böleriz. '+
+ 'Paydayı bulmak için <span class="nowrap">'+denominatorValue+'</span> değerini paydadaki serbestlik derecesine <span class="nowrap">('+degrees+')</span> böleriz.',
+ full?'Regresyonun bütün olarak anlamlılığını test ettiğimiz için <i>q</i> = <i>k</i>'+(ss?'':' ve '+R('r')+' = 0')+' olur.':'',
+ 'Klasik varsayımlar altında ve '+zero+' doğruyken <i>F</i> istatistiği, <i>q</i> ve <span class="nowrap">'+degrees+'</span> serbestlik dereceli <i>F</i> dağılımına uyar.'+calculation);
  tabs('c','Kritik değer','Kritik Değeri <i>F</i> Tablosundan Nasıl Bulabilirsiniz?',
- ['<i>F</i> dağılımında ret bölgesinin sınırını belirleyen değere <b>kritik değer</b> denir. Kritik değer '+cv+' ile gösterilir. Sağında kalan alan anlamlılık düzeyine (α) eşittir.',
- 'Önce anlamlılık düzeyine karşılık gelen <i>F</i> tablosunu seçeriz. Paydaki serbestlik derecesi sütunu, paydadaki serbestlik derecesi ise satırı belirler. Satır ile sütunun kesişiminde kritik değeri buluruz.'+
+ ['Anlamlılık düzeyi (α), ret bölgesinin toplam alanını belirler. <i>F</i> dağılımında ret bölgesinin sınırını belirleyen değere <b>kritik değer</b> denir.',
+ '<i>F</i>-testinde sağ kuyrukta α kadar alan bırakan tek bir kritik değer vardır.',
+ '<i>F</i> tablosunda sağ kuyruktaki kritik değer verilir ve bu değer '+cv+' ile gösterilir.'+
  eqn(cv+' = <i>F</i><sub>α, <i>q</i>, <i>n</i> − <i>k</i> − 1</sub>')],criticalExample(q,v,a,text));
+ const probabilityF=statisticForProbability(t,text);
  tabs('p','p-değeri','<i>p</i>-değeri Nasıl Hesaplanır?',
- [zero+' doğruyken hesaplanan <i>F</i> istatistiğine eşit veya ondan daha büyük bir değer gözleme olasılığına <b>'+pv+'</b> denir.',
- '<i>F</i> tablosunda yalnızca belirli olasılıklara ait kritik değerler bulunduğundan '+pv+' genellikle tablodan tam olarak okunamaz. Bu uygulama ise <i>F</i> dağılımının matematiksel özelliklerinden yararlanarak '+pv+'ni doğrudan hesaplar.'],
- [zero+' doğruyken <i>F</i> istatistiği '+law+' dağılımına uyar. Bu dağılımda hesaplanan <i>F</i> istatistiğinin sağında kalan alan '+pv+'ni verir.'+
- eqn(fi+' = '+text.F+'<br><i>p</i> = P('+law+' ≥ '+text.F+')<br><b><i>p</i> '+text.relation+' '+text.pv+'</b>')]);
+ [zero+' doğruyken hesaplanan <i>F</i> istatistiği kadar ekstrem veya daha ekstrem bir değer gözleme olasılığına <b>'+pv+'</b> denir.',
+ '<i>F</i> tablolarında belirli anlamlılık düzeylerine karşılık gelen kritik değerler yer alır. '+pv+'ni bulurken ise hesaplanan <i>F</i> istatistiğine karşılık gelen kuyruk olasılığını belirlemeye çalışırız. '+
+ 'Ancak tablolarda yalnızca belirli olasılıklara ait kritik değerler bulunduğundan '+pv+' genellikle tablodan tam olarak okunamaz. Bu uygulama ise <i>F</i> dağılımının matematiksel özelliklerinden yararlanarak '+pv+'ni doğrudan hesaplar.'],
+ [zero+' doğruyken <i>F</i> istatistiği, paydaki serbestlik derecesi '+q+' ve paydadaki serbestlik derecesi '+v+' olan <i>F</i> dağılımına uyar. '+
+ '<b><i>F</i></b> bu dağılıma uyan rassal değişkeni, <b>'+fi+'</b> ise hesaplanan değeri gösterir.',
+ '<i>F</i>-testinde hesaplanan <i>F</i> istatistiğinin sağında kalan alan '+pv+'ni verir.'+
+ eqn(fi+' = '+probabilityF+'<br><i>p</i> = P(<i>F</i> ≥ '+probabilityF+')<br><b><i>p</i> '+text.relation+' '+text.pv+'</b>')]);
+ const rightTail='<i>F</i>-testinde α’nın tamamı sağ kuyrukta yer alır.';
+ const rightArea='sağ kuyruktaki ret bölgesinin alanı '+pct(a)+' olur.';
  if(state.pView)tabs('area','Anlamlılık düzeyi','Anlamlılık Düzeyi (α) Neyi İfade Eder?',
- [alphaDefinition,'Grafikte mor renkle gösterilen alan ise '+pv+'ni ifade eder.'],
- [alpha,'Hesaplanan <i>F</i> istatistiğinin sağında kalan alan '+pv+'ni verir.'+eqn('<i>p</i> '+text.relation+' '+text.pv),'Ret bölgesini görmek için <b>Kritik Değer</b> butonuna basabilirsiniz.']);
+ [alphaDefinition,'Grafikte mor renkle gösterilen alan '+pv+'ni ifade eder.'],
+ [alpha,rightTail+' Bu nedenle '+rightArea,'Ret bölgesini görmek için <b>Kritik Değer</b> butonuna basabilirsiniz.']);
  else tabs('area','Ret bölgesi','Kırmızı Alan Neyi İfade Eder?',
- ['Kırmızı alan, '+zero+' hipotezinin reddedildiği bölgeyi (<b>Ret Bölgesi</b>) gösterir. Bu bölgenin alanı anlamlılık düzeyine (α) eşittir.',
- 'Diğer değerler sabitken kısıtların yol açtığı '+(ss?'SSR artışı':'R² düşüşü')+' büyüdükçe <i>F</i> istatistiği de büyür. Bu nedenle ret bölgesi sağ kuyruktadır.'],
- [zero+' doğruyken '+zero+'’ı reddetme olasılığı '+pct(a)+' olur.',
- 'Kritik değer '+cv+' ≈ '+text.c+' olduğundan bu değerin sağında kalan ret bölgesinin alanı '+pct(a)+' olur.']);
- const compare=(x,y)=>eqn('<span class="nowrap">'+x+'</span> <span class="nowrap">→ '+y+'</span>')+'Bu nedenle '+verdict+'.';
+ ['Kırmızı alan, '+zero+' hipotezinin reddedildiği bölgeyi (<b>Ret Bölgesi</b>) gösterir. Bu bölgenin toplam alanı anlamlılık düzeyine (α) eşittir.',rightTail],
+ [zero+' doğruyken '+zero+'’ı reddetme olasılığı <b>'+pct(a)+'</b> olur.',
+ '<i>F</i>-testinde α’nın tamamı sağ kuyrukta yer aldığından '+rightArea]);
+ const compare=(symbols,numbers)=>eqn(
+  '<span class="comparisonStep">'+symbols+'</span> <span class="comparisonStep"><span class="comparisonArrow">→ </span>'+numbers+'</span>'
+ )+'Bu nedenle '+verdict+'.';
  tabs('cm','Kritik değer yöntemi','Genel Karar Kuralı',
- [fi+' &gt; '+cv+' ise '+zero+' reddedilir. Aksi durumda '+zero+' reddedilemez.',
- 'Ret bölgesi sağ kuyrukta yer aldığından hesaplanan <i>F</i> istatistiğini sağ kuyruktaki kritik değerle karşılaştırırız.'],
- ['<b>Kritik Değer ('+cv+')</b> = '+text.c+'<br><b>Hesaplanan <i>F</i> İstatistiği ('+fi+')</b> = '+text.F+compare(fi+' '+cop+' '+cv,text.F+' '+cop+' '+text.c)]);
+ ['<span class="nowrap">'+fi+' &gt; '+cv+'</span> ise '+zero+' reddedilir. Aksi durumda '+zero+' reddedilemez.',
+ '<i>F</i>-testinde ret bölgesi <i>F</i> dağılımının sağ kuyruğunda yer aldığından, hesaplanan <i>F</i> istatistiği sağ kuyruktaki kritik değer ('+cv+') ile karşılaştırılır.'],
+ ['<b>Kritik Değer ('+cv+')</b> = '+text.c+'<br><b>Hesaplanan <i>F</i> İstatistiği <span class="nowrap">('+fi+')</span></b> = '+text.F+compare(fi+' '+cop+' '+cv,text.F+' '+cop+' '+text.c)]);
  tabs('pm','p-değeri yöntemi','Genel Karar Kuralı',
- [pv+' &lt; α ise '+zero+' reddedilir. Aksi durumda '+zero+' reddedilemez.',
- 'Hesaplanan '+pv+'ni anlamlılık düzeyi α ile karşılaştırırız.'],
+ ['<span class="nowrap">'+pv+' &lt; α</span> ise '+zero+' reddedilir. Aksi durumda '+zero+' reddedilemez.',
+ pv+' yönteminde hesaplanan '+pv+', anlamlılık düzeyi (α) ile karşılaştırılır.'],
  ['<b>'+pv+'</b> '+text.relation+' '+text.pv+'<br>'+alpha+compare(pv+' '+pop+' α',(text.bound?'<i>p</i> ':'')+text.p+' '+pop+' '+text.alpha)]);
  tabs('nonreject','H₀ reddedilemez','',
  [zero+'’ı reddedememek, '+zero+'’ı kabul etmek anlamına gelmez. Yalnızca '+zero+'’ı reddetmek için yeterli kanıt bulamadığımızı gösterir.'],
@@ -1631,29 +1734,71 @@ function result(m,t){
  $('decisionInfo').hidden=reject||state.hide;
  set('verdict',verdict);
  const evidence=pct(a)+' anlamlılık düzeyinde '+zero+' hipotezini ('+series+') '+(reject?one+' hipotezi lehine ':'')+'reddetmek için yeterli kanıt '+(reject?'vardır':'yoktur')+'.';
- const meaning=full?'regresyon modeli bütün olarak':list(tested)+' birlikte';
+ const meaning=full?'regresyon modeli':list(tested)+' birlikte';
  const explanation=single?(reject?tested[0]+' istatistiksel olarak sıfırdan farklıdır ve istatistiksel olarak anlamlıdır.':tested[0]+' parametresinin istatistiksel olarak sıfırdan farklı olduğu sonucuna varılamaz ve '+tested[0]+' istatistiksel olarak anlamsızdır.'):
   meaning+' istatistiksel olarak '+(reject?'anlamlıdır.':'anlamsızdır.')+
   (reject?' Seçilen eğim parametrelerinden en az biri sıfırdan farklıdır.':'');
  set('interpret',evidence+' Yani '+explanation);
 
- const caption=L?'Her iki yöntemde de aynı gözlemler ve aynı bağımlı değişken kullanılır. Uygulama hesaplamaları yuvarlanmamış değerlerle yapar.':'Serbest Çalışma’da iki model için aynı SST değerini kullanırız. R² değerleri sabitken SST değişirse SSR değerleri değişir, <i>F</i>-ist aynı kalır. SSR değerlerini girdiğinizde kendi modelinizin SST değerini de buraya girin.';
- const lostPrecision=m.ru===1||(m.ru===m.rr&&m.r>m.u);
- set('both',formatR2(`<p>${caption}</p><p>R² = 1 − SSR / SST &nbsp; → &nbsp; SSR = SST × (1 − R²)</p>
- <div class="twoCols">${[false,true].map(byS=>!byS&&lostPrecision?'<div><b>R² ile Hesapla</b><p>Girilen değerler için R² gösteriminde yeterli basamak ayırt edilemiyor. SSR hesabını kullanın.</p></div>':`<div><b>${byS?'SSR':'R²'} ile Hesapla</b><div class="equation">${formula(m,byS,true)}</div><div class="equation fValue"><i>F</i>-ist = ${text.F}</div></div>`).join('')}</div>
- <p>${full?'Kısıtlanmış modelde bağımsız değişken kalmaz. Bu nedenle <i>q</i> = <i>k</i>, '+R('r')+' = 0 ve '+S('r')+' = SST olur.':'Her iki modelde ortak SST sadeleştiği için iki yöntem aynı <i>F</i> istatistiğini verir.'}</p>`));
- $('tsquare').hidden=!single;
- if(single){
-  const ab=Math.sqrt(F),tc=Math.sqrt(c);
-  set('ts',`<p>Tek bir eğim parametresini sıfıra karşı sınadığımızda <i>F</i>-testi ile çift kuyruklu <i>t</i>-testi aynı kararı verir. <b><i>F</i>-ist = (<i>t</i>-ist)²</b>. ${L?'':'<i>F</i> istatistiğinden <i>t</i> istatistiğinin işareti bulunamaz.'}</p>
-  <table><tr><th></th><th>Çift Kuyruklu <i>t</i>-Testi</th><th><i>F</i>-Testi</th></tr>
+}
+
+function showFDerivation(){
+ const q='<i>q</i>';
+ const df='(<i>n</i> − <i>k</i> − 1)';
+ const rSquaredDifference=R('ur')+' − '+R('r');
+ const oneMinusR='1 − '+R('ur');
+ const ssrDifference=S('r')+' − '+S('ur');
+ const numerator=frac(ssrDifference,'SST');
+ const unrestrictedShare=frac(S('ur'),'SST');
+ const restrictedShare=frac(S('r'),'SST');
+ const group=share=>'<span class="fractionGroup"><span class="paren">(</span><span>1 − '+share+'</span><span class="paren">)</span></span>';
+ const rSquaredFormula=frac('('+rSquaredDifference+') / '+q,'('+oneMinusR+') / '+df);
+ set('fDerivation',formatR2(`
+  <p>Önce R² ile yazılan <i>F</i> istatistiğinden başlayalım.</p>
+  <div class="equation"><i>F</i>-ist = ${rSquaredFormula}</div>
+  <p>Aynı gözlemler ve aynı bağımlı değişken kullanıldığında kısıtlanmamış ve kısıtlanmış modellerin toplam kareler toplamı (SST) aynıdır. Ayrıca R² tanımından aşağıdaki eşitlikleri elde ederiz.</p>
+  <div class="equation derivationLine identityPair">
+   <span>${R('ur')} = 1 − ${unrestrictedShare}</span>
+   <span>ve</span>
+   <span>${R('r')} = 1 − ${restrictedShare}</span>
+  </div>
+  <p>Önce yukarıdaki eşitlikleri F istatistiği formülünün payındaki R² ifadelerine uygulayalım.</p>
+  <div class="equation derivationLine">
+   <span>${rSquaredDifference}</span>
+   <span>= ${group(unrestrictedShare)} − ${group(restrictedShare)}</span>
+   <span>= ${numerator}</span>
+  </div>
+  <p>Ardından kısıtlanmamış modelin R² eşitliğini F istatistiği formülünün paydasındaki ifadeye uygulayalım.</p>
+  <div class="equation">${oneMinusR} = ${unrestrictedShare}</div>
+  <p>Bu ifadeleri F istatistiği formülünde yerlerine yazdığımızda paydaki ve paydadaki SST sadeleşir.</p>
+  <div class="equation derivationChain">
+   <span class="derivationStart"><i>F</i>-ist</span>
+   <span>=</span>
+   <span>${rSquaredFormula}</span>
+   <span class="substituteEqual">=</span>
+   <span>${frac(numerator+' / '+q,unrestrictedShare+' / '+df)}</span>
+   <span class="derivationStart"><i>F</i>-ist</span>
+   <span>=</span>
+   <span>${frac('('+ssrDifference+') / '+q,S('ur')+' / '+df)}</span>
+  </div>
+  <p>Böylece R² ve SSR formülleri aynı <i>F</i> istatistiğini verir.</p>
+ `));
+}
+
+function singleRestrictionComparison(m,t){
+ const {L,v,vars}=m,{F,c,reject}=t,text=labels(t);
+ const ab=Math.sqrt(F),tc=Math.sqrt(c);
+ const verdict=zero+(reject?' reddedilir':' reddedilemez');
+ return `<p>Tek bir eğim parametresini sıfıra karşı sınadığımızda <i>F</i>-testi ile çift kuyruklu <i>t</i>-testi aynı kararı verir.</p>
+  <p class="equation"><i>F</i>-ist = (<i>t</i>-ist)²</p>
+  <table><tr><th></th><th>Çift Kuyruklu<br><span class="nowrap"><i>t</i>-Testi</span></th><th><i>F</i>-Testi</th></tr>
   <tr class="tt-stat"><td>İstatistik</td><td>${L?fix(m.data.b[vars[0]]/m.data.se[vars[0]]):'|<i>t</i>-ist| = '+show(ab)}</td><td>${text.F}</td></tr>
   <tr><td>Serbestlik Derecesi</td><td>${v}</td><td>1, ${v}</td></tr>
-  <tr class="tt-crit"><td>Kritik Değer</td><td>±${show(tc)}</td><td>${show(c)}</td></tr>
+  <tr class="tt-crit"><td>Kritik Değer</td><td>±${show(tc)}</td><td>${text.c}</td></tr>
   <tr class="tt-prob"><td><i>p</i>-değeri</td><td>${text.p}</td><td>${text.p}</td></tr>
   ${state.hide?'':`<tr class="tt-row ${reject?'reject':''}"><td>Karar</td><td>${verdict}</td><td>${verdict}</td></tr>`}</table>
-  <p><a href="https://akademiekonometri.github.io/akek/r/courses/ekonometri-i/regression_t-test.html" target="_blank" rel="noopener noreferrer"><i>t</i>-testi uygulamasını aç ↗</a></p>`);
- }
+  <p><b>Not:</b> <i>t</i> istatistiğinin karesi alındığında işaret bilgisi kaybolur. Bu nedenle <i>F</i> istatistiğinden <i>t</i> istatistiğinin işareti belirlenemez.</p>
+  <p><a href="../t-test/Regresyonda-t-testi-v33.html" target="_blank" rel="noopener noreferrer"><i>t</i>-testi uygulamasını aç ↗</a></p>`;
 }
 
 const svgText=(x,y,text,fill,size=12,anchor='middle',weight=550,attrs='')=>`<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" text-anchor="${anchor}" font-weight="${weight}" ${attrs}>${text}</text>`;
@@ -1711,9 +1856,10 @@ function draw(){
  const end=Math.min(cut,limit),xf=X(Math.min(F,limit)),xc=X(end);
  svg+=area(0,end,view?'#e4e8e9':'#c1d7e9')+area(end,limit,fill)+curve(0,ink)+axis;
  if(cut<limit)svg+=line(xc,base,right,base,col,2.2);
+ const axisArrow=' <tspan class="axisArrow">→</tspan>';
  if(!view){
   const inside=c<limit;
-  const badge='<tspan font-style="italic">c</tspan> = '+text.c+(inside?'':' →');
+  const badge='<tspan font-style="italic">c</tspan> = '+text.c+(inside?'':axisArrow);
   const bw=Math.min(w-8,Math.max(108,(text.c.length+(inside?4:7))*8+16));
   const bx=clamp(xc,bw/2+3,w-bw/2-3);
   if(inside)svg+=line(xc,Math.max(40,Math.min(Y(c)-10,base-38)),xc,base+25,gold,2,'5 4');
@@ -1721,7 +1867,7 @@ function draw(){
    svgText(bx,base+40,badge,'white',small?12:13,'middle',700);
  }
  if(F<=limit)svg+=line(xf,28,xf,base,green,2.2)+`<circle cx="${xf}" cy="${Y(F)}" r="3.5" fill="${green}"/>`;
- const tag='<tspan font-style="italic">F</tspan>-ist = '+text.F+(F>limit?' →':'');
+ const tag='<tspan font-style="italic">F</tspan>-ist = '+text.F+(F>limit?axisArrow:'');
  const tw=Math.min(w-4,Math.max(117,(text.F.length+(F>limit?10:8))*7.8+16)),tx=clamp(xf,tw/2+2,w-tw/2-2);
  const badgeSvg=`<rect x="${tx-tw/2}" y="4" width="${tw}" height="25" rx="5" fill="${green}"/>`+svgText(tx,21,tag,'white',13,'middle',700);
 
@@ -1750,7 +1896,7 @@ function draw(){
   }
  }
  const outside=cut>=limit;
- const heading=(view?'<tspan font-style="italic">p</tspan>-değeri':'Ret Bölgesi')+(outside?' →':'');
+ const heading=(view?'<tspan font-style="italic">p</tspan>-değeri':'Ret Bölgesi')+(outside?axisArrow:'');
  const ax=clamp(xc+(right-xc)*.35,w*.61,right-(small?43:61));
  const target=Math.min(limit,end+Math.min((limit-end)*.28,.16*limit,.34));
  const ay=base-(small?74:88);
@@ -1763,13 +1909,13 @@ function draw(){
  if(!view&&!hidden)svg+=svgText(ax,ay+34,'('+h0+' reddedilir)',red,small?12:14,'middle',600,halo);
  set('plot',svg+badgeSvg+'</svg>');
  const notes=[];
- if(q===1)notes.push('Paydaki serbestlik derecesi 1 olduğunda <i>F</i> sıfıra yaklaşırken yoğunluk sınırsız artar.');
+ if(q===1)notes.push('<p>Paydaki serbestlik derecesi 1 olduğunda <i>F</i> sıfıra yaklaşırken yoğunluk sınırsız artar.</p>');
  if(F>limit||outside){
-  const what=view?'Hesaplanan <i>F</i> istatistiği ve <i>p</i>-değerine ait alan':(F>limit&&outside?'Hesaplanan <i>F</i> istatistiği, kritik değer ve ret bölgesi':outside?'Kritik değer ve ret bölgesi':'Hesaplanan <i>F</i> istatistiği');
-  notes.push('<b>→</b> '+what+' yatay eksende gösterilen aralığın (0–'+limit+') sağında kalır.');
+  notes.push('<p id="axisOutsideNote" class="axisNote"><b aria-hidden="true">→</b><span>Etiketlerdeki ok, ilgili değerin veya bölgenin yatay eksende gösterilen aralığın sağında kaldığını belirtir.</span></p>');
+  $('plot').firstElementChild.setAttribute('aria-describedby','axisOutsideNote');
  }
  $('plotNote').hidden=!notes.length;
- set('plotNote',notes.join(' '));
+ set('plotNote',notes.join(''));
  set('legend',key('<i>F</i> Dağılımı',ink)+key('<i>F</i> İstatistiği',green)+(view?'':key('Kritik Değer (<i>c</i>)',gold,true))+`<span style="color:${col}"><i class="fill" style="background:${fill}"></i><span>${view?pv:'Ret Bölgesi (α)'}</span></span>`);
 
 }
@@ -1797,6 +1943,7 @@ function renderTip(keep=false){
  if(!content){closeTip();return}
  const tabs=Array.isArray(content);
  tip.classList.toggle('withTabs',tabs);
+ tip.classList.toggle('withFCalculation',id==='f');
  tip.setAttribute('role',tabs?'dialog':'tooltip');
  tip.setAttribute('aria-label',helpTitles[id]);
  if(!tabs)tip.innerHTML=formatR2(content);
@@ -1809,8 +1956,13 @@ function renderTip(keep=false){
    const tab=$('tab-'+i),page=$('info-'+i);
    tab.tabIndex=i===chosenPage?0:-1;
    tab.setAttribute('aria-selected',String(i===chosenPage));
+   const comparisonOpen=keep&&page.querySelector('.tipComparison')?.open;
    page.hidden=i!==chosenPage;
    page.innerHTML=formatR2(content[i]);
+   if(comparisonOpen){
+    const comparison=page.querySelector('.tipComparison');
+    if(comparison)comparison.open=true;
+   }
    if(!keep)page.scrollTop=0;
   }
  }
@@ -1844,6 +1996,9 @@ function setupTips(){
   };
  }
  tip.onpointerenter=()=>clearTimeout(delay);tip.onpointerleave=later;
+ tip.addEventListener('toggle',event=>{
+  if(event.target.matches('.tipComparison'))placeTip();
+ },true);
  tip.onclick=e=>{
   const target=e.target.closest('[role=tab]');
   if(!target)return;
@@ -1866,48 +2021,62 @@ function setupTips(){
 }
 
 function refresh(){
- const m=current(),error=warn(m);
- inputWarning('');
+ // Recheck pending entries when a related value changes (for example the other model’s SSR).
+ for(const [id,draft] of invalidInputs){
+  const unavailable=(id==='n'&&state.manual)||(id==='v'&&!state.manual)||
+   (id==='r'&&state.method==='r2'&&state.mask===all(state.k));
+  if(unavailable){invalidInputs.delete(id);continue}
+  draft.error=applyValue(id,draft.value,true);
+  if(!draft.error)invalidInputs.delete(id);
+ }
+ const m=current(),error=invalidInputs.values().next().value?.error||warn(m);
  settings(m);models(m);
  $('problem').textContent=error;$('problem').hidden=!error;
  $('results').hidden=!!error;
  latest=error?null:{...m,...testValues(m.q,m.v,m.a/100,m.F)};
- infoContent(m,latest);
+ const tComparison=latest&&m.q===1?singleRestrictionComparison(m,latest):'';
+ infoContent(m,latest,tComparison);
  for(const node of document.querySelectorAll('[data-tip]'))node.firstElementChild.setAttribute('aria-label',(helpTitles[node.dataset.tip]||'Bilgi')+' hakkında bilgi');
  if(!error){result(m,latest);draw()}
  if(active){if(!active.getClientRects().length)closeTip();else renderTip(true)}
 }
 
-function inputWarning(msg){
- $('both').hidden=!!msg;
- $('sst').setAttribute('aria-invalid',String(!!msg));
-}
-function readValue(id,val,typed=false){
+function applyValue(id,val,typed){
  const x=val.trim()?Number(val.trim().replace(',','.')):NaN;
  const s=state,ss=s.method==='ss',full=s.mask===all(s.k);
  const previous={...s};
  let error='';
  if(typed&&freeModelInput(id)&&!/^[-+]?(?:[0-9]+(?:[.,][0-9]{0,4})?|[.,][0-9]{1,4})$/.test(val.trim()))
   error=(ss?'SSR':'R²')+' değerini en fazla dört ondalık basamakla girin.';
- if(id==='sst')s.sst=x;
- else if(id==='v')s.n=x+s.k+1;
- else {
-  if(id==='r'&&ss&&x>s.sst&&x<=1e12&&!full)s.sst=Math.min(1e12,x*1.1);
+ if(id==='v')s.n=x+s.k+1;
+ else if(id==='r'&&ss&&full){
+  s.sst=x;
+  s.sstEntered=true;
+ }else{
+  if(id==='r'&&ss&&x>s.sst&&x<=1e12){
+   if(s.sstEntered)error='Kısıtlanmış modelin SSR değeri, regresyonun bütün olarak anlamlılığını sınarken girdiğiniz kısıtlanmış model SSR değerini aşamaz.';
+   else s.sst=Math.min(1e12,x*1.1);
+  }
   s[id]=x;
  }
  error=error||warn(current());
  if(error){
   state=previous;
-  if(id==='sst'){inputWarning(error);return error;}
-  $('problem').textContent=id==='v'?'Payda serbestlik derecesi 1 ile '+maxDf(s.k)+' arasında bir tam sayı olmalıdır.':error;
-  $('problem').hidden=false;$('results').hidden=true;
-  return error;
+  return id==='v'?'Payda serbestlik derecesi 1 ile '+maxDf(s.k)+' arasında bir tam sayı olmalıdır.':error;
  }
- if(id==='r')s.adjusted=false;
- refresh();return '';
+ return '';
+}
+function readValue(id,val,typed=false){
+ const error=applyValue(id,val,typed);
+ if(error&&typed)invalidInputs.set(id,{value:val,error});
+ else if(!error)invalidInputs.delete(id);
+ refresh();
+ return error;
 }
 function setup(){
  buildSelectors();
+ showFDerivation();
+ $('rField').insertAdjacentHTML('beforeend','<p id="restrictedZeroNote" hidden>Tüm eğim parametreleri sıfırsa '+R('r')+' = 0.</p>');
  $('nField').insertAdjacentHTML('beforeend','<div id="nExpression" class="derived"></div>');
  for(const id of ['n','v']){
   const slider=$(id),axis=document.createElement('div');
@@ -1955,9 +2124,9 @@ for(const slider of document.querySelectorAll('.param > .range')){
  $('toChart').onclick=()=>jumpTo($('chartTools'));
  $('toSettings').onclick=()=>jumpTo($('testSettings'));
  for(const manual of [false,true])$(manual?'dfManual':'dfModel').onclick=()=>{if(!state.key){state.manual=manual;refresh()}};
- for(const id of ['n','v','u','r','sst']){
-  const input=$(id==='sst'?id:id+'Value');
-  if(id!=='sst')$(id).oninput=e=>{
+ for(const id of ['n','v','u','r']){
+  const input=$(id+'Value');
+  $(id).oninput=e=>{
    const slider=e.target,raw=+slider.value;
    if(freeModelInput(id)){
     const lo=+slider.min,hi=+slider.max;
@@ -1970,17 +2139,17 @@ for(const slider of document.querySelectorAll('.param > .range')){
    if(!freeModelInput(id)||!['ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key))return;
    e.preventDefault();
    const slider=e.target,dir=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1;
-   const next=(Math.floor(dir*state[id]*100+1e-10)+1)*dir/100;
+   const next=(Math.floor(dir*Number(slider.value)*100+1e-10)+1)*dir/100;
    readValue(id,String(clamp(next,+slider.min,+slider.max)));
   };
   input.onfocus=()=>input.select();
   input.oninput=()=>{
+   if(id==='u'||id==='r')input.parentElement.dataset.value=input.value;
    const message=readValue(id,input.value,true);
    input.setCustomValidity(message);
    input.setAttribute('aria-invalid',String(!!message));
-   if(message&&id==='sst')input.reportValidity();
   };
-  input.onblur=()=>{input.setCustomValidity('');input.removeAttribute('aria-invalid');refresh()};
+  input.onblur=()=>refresh();
   input.onkeydown=e=>{if(e.key==='Enter'||e.key==='Escape')input.blur()};
  }
 
